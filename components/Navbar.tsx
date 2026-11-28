@@ -44,7 +44,8 @@ export default function Navbar() {
       setProfile(data);
     };
     sb.auth.getSession().then(({ data }) => load(data.session?.user));
-    const { data: sub } = sb.auth.onAuthStateChange((_e, session) => load(session?.user));
+    // Không gọi Supabase trực tiếp bên trong onAuthStateChange (sẽ kẹt khoá đăng nhập) — dời ra ngoài bằng setTimeout
+    const { data: sub } = sb.auth.onAuthStateChange((_e, session) => { setTimeout(() => load(session?.user), 0) });
     return () => sub.subscription.unsubscribe();
   }, []);
   const [isOpen, setIsOpen] = useState(false);
