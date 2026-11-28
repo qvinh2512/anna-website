@@ -47,7 +47,7 @@ export default function PostDetail({ slug, backHref, backLabel }: Props) {
           {post.excerpt && <p className="text-gray-500 text-base italic border-l-4 border-rose-200 pl-4">{post.excerpt}</p>}
         </div>
         {post.content && (
-          <div className="prose prose-base max-w-none text-gray-700 leading-relaxed mb-8" dangerouslySetInnerHTML={{ __html: post.content }} />
+          <div className="post-content text-gray-700 mb-8" dangerouslySetInnerHTML={{ __html: post.content }} />
         )}
         {ytId && (
           <div className="mb-8">
