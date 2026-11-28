@@ -31,7 +31,7 @@ const SECTIONS = [
     fields: [
       { key: 'nhacvien_start_year', label: 'Năm vào Nhạc viện (năm nhất)',  placeholder: '2025' },
       { key: 'lop_2025',            label: 'Lớp ở năm học 2025–2026',       placeholder: '6' },
-      { key: 'violin_start_year',   label: 'Năm bắt đầu học violin',        placeholder: '2021' },
+      { key: 'violin_start_year',   label: 'Năm bắt đầu học violin',        placeholder: '2022' },
       { key: 'stat_tranh',          label: 'Số tranh triển lãm (nhập tay)', placeholder: '64' },
     ]
   },

@@ -60,7 +60,7 @@ export async function loadHomeData() {
   const lop = lopBase + (schoolYear - 2025)
 
   // Số năm học violin
-  const violinStart = parseInt(settings['violin_start_year'] || '2021', 10)
+  const violinStart = parseInt(settings['violin_start_year'] || '2022', 10)
   const violinYears = Math.max(1, year - violinStart)
 
   const auto = {
@@ -68,6 +68,7 @@ export async function loadHomeData() {
     lop: String(lop),
     namHoc: `${schoolYear}–${schoolYear + 1}`,
     nhacVienText,
+    nvOrdinal: nvYear >= 1 && nvYear <= 9 ? THU_TU[nvYear - 1] : '',
     violinYears: `${violinYears}+`,
     masterclassCount: String(masterclassCount ?? (masterclasses?.length || 0)),
   }

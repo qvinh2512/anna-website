@@ -30,6 +30,7 @@ type Auto = {
   violinYears: string
   masterclassCount: string
   nhacVienTextEn?: string
+  nvOrdinal?: string
 }
 
 type Post = {
@@ -119,15 +120,17 @@ export default function HomeClient({ settings, masterclasses, auto, latestPosts,
   const dreams = en ? [
   { key: 'violin',   label: '🎻 Violin',        color: 'from-rose-500 to-rose-700',
     title: s('dream_violin_title_en', '🎻 Violin — A love since the first note'),
-    body: s('dream_violin_body_en', 'Anna studies the violin in the 9-year program at the Ho Chi Minh City Conservatory of Music. Her dream is to become a concert violinist.') },
+    body: s('dream_violin_body_en', 'Anna began the violin at the age of eight and now studies in the 9-year program at the Ho Chi Minh City Conservatory of Music. With Slide on Strings she has performed on stages such as the Da Lat Opera House. Her biggest dream is to become a professional violinist.') },
   { key: 'hoi-hoa',  label: '🎨 Painting',      color: 'from-amber-500 to-amber-700',
     title: s('dream_hoihoa_title_en', "🎨 Painting — Anna's world of colour"),
-    body: s('dream_hoihoa_body_en', 'Oil painting is Anna’s second passion. In 2024 she held a charity exhibition of her paintings to support Agent Orange victims.') },
+    body: s('dream_hoihoa_body_en', 'Oil painting is Anna’s second companion besides music. In 2024 she and her brother Kevin Khoa held the charity exhibition “Tet Yeu Thuong, Xuan Chia Se”, selling their paintings to support those in need.') },
   { key: 'que-sera', label: '🦷 Que sera sera', color: 'from-purple-500 to-purple-700',
-    title: s('dream_quesera_title_en', '🦷 Que sera sera — A dream of dentistry'),
-    body: s('dream_quesera_body_en', 'Whatever will be, will be. Alongside music, Anna also dreams of one day becoming a dentist.') },
+    title: s('dream_quesera_title_en', '🦷 Que sera sera'),
+    body: s('dream_quesera_body_en', '“Que sera sera — whatever will be, will be.” Alongside music, Anna has a second dream that she is keeping secret for now. She believes she can follow both, since each needs patience, care and a heart for people.') },
 ] : [
-  { key: 'violin',   label: '🎻 Violin',        color: 'from-rose-500 to-rose-700',   title: s('dream_violin_title', '🎻 Violin'), body: s('dream_violin_body', '') },
+  { key: 'violin',   label: '🎻 Violin',        color: 'from-rose-500 to-rose-700',   title: s('dream_violin_title', '🎻 Violin'),
+    // Tự sửa "năm nhất/năm hai…" trong đoạn giới thiệu cho đúng năm học hiện tại
+    body: auto.nvOrdinal ? s('dream_violin_body', '').replace(/năm (nhất|hai|ba|tư|năm|sáu|bảy|tám|chín)(\s+ngành\s+Violin)/i, `năm ${auto.nvOrdinal}$2`) : s('dream_violin_body', '') },
   { key: 'hoi-hoa',  label: '🎨 Hội họa',       color: 'from-amber-500 to-amber-700', title: s('dream_hoihoa_title', '🎨 Hội họa'), body: s('dream_hoihoa_body', '') },
   { key: 'que-sera', label: '🦷 Que sera sera', color: 'from-purple-500 to-purple-700', title: s('dream_quesera_title', '🦷 Que sera sera'), body: s('dream_quesera_body', '') },
 ]

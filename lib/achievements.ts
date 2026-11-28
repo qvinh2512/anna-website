@@ -16,10 +16,10 @@ export type Achievement = {
 export const ACHIEVEMENTS: Achievement[] = [
   {
     date: '26.07.2026', dateEn: 'Jul 2026', year: 2026, type: 'performance',
-    title: 'Biểu diễn cùng Slide on Strings tại Nhà hát Đà Lạt',
-    titleEn: 'Performing with Slide on Strings at Da Lat Opera House',
-    detail: 'Đêm nhạc Slide on Strings tại Đà Lạt Opera House',
-    detailEn: 'Slide on Strings concert at Da Lat Opera House',
+    title: 'Hòa nhạc "Slide on Strings — dành tặng Đà Lạt"',
+    titleEn: 'Concert "Slide on Strings — for Da Lat"',
+    detail: 'Biểu diễn tại Đà Lạt Opera House cùng gần 60 thành viên, bên các nghệ sĩ NSND Ngô Hoàng Quân, NSND Trần Thị Mơ, Lê Minh Hiền, Phạm Vũ Thiên Bảo và khách mời Christophe Poiget',
+    detailEn: 'Performed at Da Lat Opera House with nearly 60 musicians, alongside People’s Artists Ngo Hoang Quan and Tran Thi Mo, Le Minh Hien, Pham Vu Thien Bao and guest artist Christophe Poiget',
   },
   {
     date: '13.12.2025', dateEn: 'Dec 2025', year: 2025, type: 'award',
@@ -67,19 +67,26 @@ export const ACHIEVEMENTS: Achievement[] = [
     image: '/ghi-nhan-sos-2024.jpg',
   },
   {
+    date: '05.2024', dateEn: 'May 2024', year: 2024, type: 'performance',
+    title: 'Độc tấu violin tại Trung tâm Mục vụ TGP Sài Gòn',
+    titleEn: 'Violin solo at the Pastoral Center, Archdiocese of Saigon',
+    detail: 'Tiết mục độc tấu trong một buổi hội luận, có piano đệm',
+    detailEn: 'A solo piece with piano accompaniment at a conference',
+  },
+  {
     date: '10–17.03.2024', dateEn: 'Mar 2024', year: 2024, type: 'community',
-    title: 'Biểu diễn violin — 10 năm UNESCO vinh danh Đà Lạt',
-    titleEn: 'Violin performance — 10th anniversary of Da Lat as a UNESCO Creative City',
-    detail: 'Chương trình kỷ niệm 10 năm UNESCO công nhận Đà Lạt là Thành phố Sáng tạo',
-    detailEn: "Celebration of UNESCO's recognition of Da Lat as a Creative City",
+    title: 'Lễ hội âm nhạc cổ điển Việt Nam tại Đà Lạt',
+    titleEn: 'Vietnam Classical Music Festival in Da Lat',
+    detail: 'Biểu diễn violin trong chuỗi chương trình kỷ niệm 10 năm UNESCO công nhận Đà Lạt là Thành phố Sáng tạo',
+    detailEn: "Violin performance during the celebration of Da Lat's 10 years as a UNESCO Creative City",
     image: '/thanh-tich-dalat.jpg',
   },
   {
     date: '28.01.2024', dateEn: 'Jan 2024', year: 2024, type: 'community',
     title: 'Triển lãm tranh từ thiện "Tết yêu thương, Xuân chia sẻ"',
     titleEn: 'Charity art exhibition "Tet Yeu Thuong, Xuan Chia Se"',
-    detail: 'Triển lãm tranh sơn dầu cá nhân cùng Give.Asia, gây quỹ hỗ trợ nạn nhân chất độc da cam',
-    detailEn: 'Solo oil-painting exhibition with Give.Asia, raising funds for Agent Orange victims',
+    detail: 'Cùng anh Kevin Khoa giới thiệu những bức tranh vẽ trong 2 năm; toàn bộ tiền bán tranh gửi quỹ Give.Asia hỗ trợ nạn nhân chất độc da cam Gia Lai',
+    detailEn: 'With her brother Kevin Khoa, exhibited paintings from two years of work; all proceeds went through Give.Asia to Agent Orange victims in Gia Lai',
   },
   {
     date: 'Hè 2023', dateEn: 'Summer 2023', year: 2023, type: 'study',
