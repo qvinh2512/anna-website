@@ -68,7 +68,7 @@ const TEXT = {
   vi: {
     born: 'Sinh ngày', ageUnit: 'tuổi', grade: 'Học sinh lớp', school: 'Sedbergh Việt Nam', conservatory: 'Nhạc viện TP. HCM',
     schoolYear: 'Năm học', stats: ['Năm violin', 'Tranh triển lãm', 'Masterclass'],
-    journey: '🌱 Những chặng đường đã qua →', journeyHref: '/thanh-tich',
+    journey: '🌱 Những chặng đường đã qua →', journeyHref: '/ghi-nhan',
     exploreKicker: 'Khám phá', exploreTitle: 'Các chuyên mục',
     latestKicker: 'Nhật ký hành trình', latestTitle: ['Mới', 'cập nhật'], newBadge: 'Mới', readMore: 'Đọc tiếp →',
     mcKicker: 'Học hỏi từ đỉnh cao', mcTitle: ['Các lớp', 'Masterclass'], viewAll: 'Xem tất cả →', viewDetail: 'Xem chi tiết →',

@@ -12,7 +12,7 @@ const LINKS = [
   { href: '/nghe-thuat', label: 'Nghệ thuật' },
   { href: '/hoc-thuat',  label: 'Học thuật' },
   { href: '/masterclass', label: 'Masterclass' },
-  { href: '/thanh-tich', label: 'Thành tích' },
+  { href: '/ghi-nhan',   label: 'Ghi nhận' },
   { href: '/ban-be',     label: 'Bạn bè' },
 ];
 
@@ -27,7 +27,7 @@ const LINKS_EN = [
 ];
 
 // Cặp trang tương ứng Việt ↔ Anh
-const PAIRS: [string, string][] = [['/thanh-tich', '/en/milestones'], ['/', '/en']];
+const PAIRS: [string, string][] = [['/ghi-nhan', '/en/milestones'], ['/', '/en']];
 
 export default function Navbar() {
   const pathname = usePathname() || '/';

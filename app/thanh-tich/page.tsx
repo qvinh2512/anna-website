@@ -1,12 +1,6 @@
-import Milestones from '@/components/Milestones'
+// Đường dẫn cũ — chuyển sang trang Ghi nhận
+import { redirect } from 'next/navigation'
 
-export const revalidate = 60
-
-export const metadata = {
-  title: 'Thành tích · Anna Duyên An',
-  description: 'Giải thưởng, học tập, Masterclass và hoạt động cộng đồng của Anna Duyên An',
-}
-
-export default function ThanhTichPage() {
-  return <Milestones lang="vi" />
+export default function OldRoute() {
+  redirect('/ghi-nhan')
 }

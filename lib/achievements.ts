@@ -1,4 +1,4 @@
-// Danh sách thành tích của Anna — dùng chung cho trang Thành tích (VI) và trang English.
+// Danh sách thành tích của Anna — dùng chung cho trang Ghi nhận (VI) và trang English.
 // Muốn thêm thành tích mới: chép một khối { ... } và sửa nội dung. Mục mới nhất để trên cùng.
 
 export type Achievement = {

@@ -4,7 +4,7 @@ import { mcDate, sortMasterclasses } from '@/components/MasterclassCard'
 
 const TX = {
   vi: {
-    kicker: 'Hành trình & ghi nhận', title: ['Thành', 'tích'],
+    kicker: 'Dấu mốc hành trình', title: ['Ghi', 'nhận'],
     intro: 'Những dấu mốc trên hành trình âm nhạc, nghệ thuật và cộng đồng của Anna.',
     stats: ['Giải quốc tế', 'Masterclass', 'Điểm thi Nhạc viện'],
     mcKicker: 'Học hỏi từ đỉnh cao', mcTitle: ['Các lớp', 'Masterclass'],

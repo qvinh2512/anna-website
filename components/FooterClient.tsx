@@ -43,7 +43,7 @@ export default function FooterClient({ settings }: { settings: Record<string, st
               <Link href="/nghe-thuat" className="hover:text-pink-600 transition-colors block">{en ? 'Art' : (settings.menu_nghethuat || "Nghệ Thuật")}</Link>
               <Link href="/hoc-thuat" className="hover:text-pink-600 transition-colors block">{en ? 'Studies' : (settings.menu_hocthuat || "Học thuật")}</Link>
               <Link href="/masterclass" className="hover:text-pink-600 transition-colors block">Masterclass</Link>
-              <Link href={en ? '/en/milestones' : '/thanh-tich'} className="hover:text-pink-600 transition-colors block">{en ? 'Milestones' : 'Thành tích'}</Link>
+              <Link href={en ? '/en/milestones' : '/ghi-nhan'} className="hover:text-pink-600 transition-colors block">{en ? 'Milestones' : 'Ghi nhận'}</Link>
               <Link href={en ? '/' : '/en'} className="hover:text-pink-600 transition-colors block">{en ? 'Tiếng Việt' : 'English'}</Link>
             </div>
           </div>
