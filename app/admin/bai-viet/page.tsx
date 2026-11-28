@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useState } from 'react'
 import { createClient } from '../../lib/supabase/client'
+import { visibleTags } from '@/lib/post-layout'
 
 type Post = {
   id: string
@@ -104,9 +105,9 @@ export default function AdminBaiVietPage() {
                 <tr key={post.id} className={`border-b last:border-0 hover:bg-gray-50 transition-colors ${i % 2 === 0 ? '' : 'bg-gray-50/50'}`}>
                   <td className="px-4 py-3">
                     <p className="font-medium text-gray-800 text-sm line-clamp-1">{post.title}</p>
-                    {post.tags && post.tags.length > 0 && (
+                    {visibleTags(post.tags).length > 0 && (
                       <div className="flex gap-1 mt-1">
-                        {post.tags.slice(0,3).map((tag,i) => (
+                        {visibleTags(post.tags).slice(0,3).map((tag,i) => (
                           <span key={i} className="text-xs bg-gray-100 text-gray-400 px-1.5 py-0.5 rounded-full">#{tag}</span>
                         ))}
                       </div>
