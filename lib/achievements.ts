@@ -5,7 +5,7 @@ export type Achievement = {
   date: string        // hiển thị tiếng Việt, ví dụ '13.12.2025'
   dateEn: string      // hiển thị tiếng Anh, ví dụ 'Dec 2025'
   year: number
-  type: 'award' | 'study' | 'community'
+  type: 'award' | 'study' | 'community' | 'performance'
   title: string
   titleEn: string
   detail: string
@@ -14,6 +14,13 @@ export type Achievement = {
 }
 
 export const ACHIEVEMENTS: Achievement[] = [
+  {
+    date: '26.07.2026', dateEn: 'Jul 2026', year: 2026, type: 'performance',
+    title: 'Biểu diễn cùng Slide on Strings tại Nhà hát Đà Lạt',
+    titleEn: 'Performing with Slide on Strings at Da Lat Opera House',
+    detail: 'Đêm nhạc Slide on Strings tại Đà Lạt Opera House',
+    detailEn: 'Slide on Strings concert at Da Lat Opera House',
+  },
   {
     date: '13.12.2025', dateEn: 'Dec 2025', year: 2025, type: 'award',
     title: 'Huy chương Bạc — Violin',
@@ -30,6 +37,14 @@ export const ACHIEVEMENTS: Achievement[] = [
     image: '/thanh-tich-nhacvien.jpg',
   },
   {
+    date: 'Hè 2025', dateEn: 'Summer 2025', year: 2025, type: 'study',
+    title: 'Trại hè Slide on Strings 2025 — lần thứ ba',
+    titleEn: 'Slide on Strings Summer Camp 2025 — third year',
+    detail: 'Được chọn qua vòng xét tuyển bằng video; học tập và sinh hoạt cùng các bạn yêu nhạc cụ dây',
+    detailEn: 'Selected through a video audition; learning and living together with young string players',
+    image: '/ghi-nhan-sos-2025.jpg',
+  },
+  {
     date: '22.03.2025', dateEn: 'Mar 2025', year: 2025, type: 'award',
     title: 'Giải Bạc — Piano',
     titleEn: 'Silver Award — Piano',
@@ -42,6 +57,14 @@ export const ACHIEVEMENTS: Achievement[] = [
     titleEn: 'Honorable Mention — Violin',
     detail: 'Chiang Mai Ginastera International Music Festival',
     detailEn: 'Chiang Mai Ginastera International Music Festival',
+  },
+  {
+    date: 'Hè 2024', dateEn: 'Summer 2024', year: 2024, type: 'study',
+    title: 'Trại hè Slide on Strings 2024 — lần thứ hai',
+    titleEn: 'Slide on Strings Summer Camp 2024 — second year',
+    detail: 'Học và biểu diễn cùng dàn nhạc trại hè, Nhà hát Đà Lạt',
+    detailEn: 'Learning and performing with the camp orchestra, Da Lat Opera House',
+    image: '/ghi-nhan-sos-2024.jpg',
   },
   {
     date: '10–17.03.2024', dateEn: 'Mar 2024', year: 2024, type: 'community',
@@ -58,10 +81,19 @@ export const ACHIEVEMENTS: Achievement[] = [
     detail: 'Triển lãm tranh sơn dầu cá nhân cùng Give.Asia, gây quỹ hỗ trợ nạn nhân chất độc da cam',
     detailEn: 'Solo oil-painting exhibition with Give.Asia, raising funds for Agent Orange victims',
   },
+  {
+    date: 'Hè 2023', dateEn: 'Summer 2023', year: 2023, type: 'study',
+    title: 'Trại hè Slide on Strings 2023 — lần đầu tham gia',
+    titleEn: 'Slide on Strings Summer Camp 2023 — first year',
+    detail: 'Biểu diễn tác phẩm “Danse de l’ours”',
+    detailEn: 'Performed “Danse de l’ours”',
+    image: '/ghi-nhan-sos-2023.jpg',
+  },
 ]
 
 export const TYPE_LABEL = {
   award:     { vi: 'Giải thưởng', en: 'Award',     icon: '🏆', color: 'bg-amber-50 text-amber-700 border-amber-200' },
   study:     { vi: 'Học tập',     en: 'Education', icon: '🎓', color: 'bg-blue-50 text-blue-700 border-blue-200' },
+  performance: { vi: 'Biểu diễn', en: 'Performance', icon: '🎻', color: 'bg-rose-50 text-rose-700 border-rose-200' },
   community: { vi: 'Cộng đồng',   en: 'Community', icon: '🤝', color: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
 }
