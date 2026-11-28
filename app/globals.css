@@ -34,7 +34,7 @@ body {
 
 
 /* ===== Nội dung bài viết — dùng chung cho trang đọc bài và trình soạn thảo ===== */
-.post-content { font-size: 1.0625rem; line-height: 1.85; color: #374151; overflow-wrap: break-word; }
+.post-content { font-size: 1.0625rem; line-height: 1.85; color: #374151; overflow-wrap: break-word; text-align: justify; white-space: pre-line; }
 .post-content::after { content: ""; display: block; clear: both; }
 .post-content p { margin: 0 0 1em; text-align: justify; hyphens: auto; }
 .post-content p:empty, .post-content p:has(> br:only-child) { margin: 0 0 1em; min-height: 1em; }
