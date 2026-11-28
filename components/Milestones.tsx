@@ -6,13 +6,13 @@ const TX = {
   vi: {
     kicker: 'Dấu mốc hành trình', title: ['Ghi', 'nhận'],
     intro: 'Những dấu mốc trên hành trình âm nhạc, nghệ thuật và cộng đồng của Anna.',
-    stats: ['Giải quốc tế', 'Masterclass', 'Điểm thi Nhạc viện'],
+    stats: ['Liên hoan quốc tế', 'Masterclass', 'Điểm thi Nhạc viện'],
     mcKicker: 'Học hỏi từ đỉnh cao', mcTitle: ['Các lớp', 'Masterclass'],
   },
   en: {
     kicker: 'Along the way', title: ['', 'Milestones'],
     intro: "Moments along Anna's journey in music, art and community.",
-    stats: ['International awards', 'Masterclasses', 'Conservatory entrance score'],
+    stats: ['International festivals', 'Masterclasses', 'Conservatory entrance score'],
     mcKicker: 'Learning from the masters', mcTitle: ['', 'Masterclasses'],
   },
 }
