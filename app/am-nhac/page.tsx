@@ -1,7 +1,7 @@
 import { createPublicClient } from '@/app/lib/supabase/public'
 import PageHeader from '@/components/PageHeader'
 import VideoPlayer, { type VideoItem } from '@/components/VideoPlayer'
-import MasterclassCard, { type MasterclassItem } from '@/components/MasterclassCard'
+import MasterclassCard, { sortMasterclasses, type MasterclassItem } from '@/components/MasterclassCard'
 import AdminOnly from '@/components/AdminOnly'
 
 export const revalidate = 60
@@ -11,8 +11,7 @@ export default async function AmNhacPage() {
   const supabase = createPublicClient()
   const [{ data: videos }, { data: mcs }] = await Promise.all([
     supabase.from('videos').select('id,title,youtube_url,category,year').order('sort_order').order('created_at', { ascending: false }),
-    supabase.from('masterclasses').select('id,date,professor,event,piece,event_date,images,significance')
-      .order('event_date', { ascending: false }).limit(3),
+    supabase.from('masterclasses').select('id,date,professor,event,piece,event_date,images,significance'),
   ])
 
   return (
@@ -51,7 +50,7 @@ export default async function AmNhacPage() {
               <a href="/masterclass" className="text-sm text-rose-500 hover:underline">Xem tất cả →</a>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {(mcs as MasterclassItem[]).map(m => <MasterclassCard key={m.id} m={m} />)}
+              {sortMasterclasses(mcs as MasterclassItem[]).slice(0, 3).map(m => <MasterclassCard key={m.id} m={m} />)}
             </div>
           </div>
         </section>

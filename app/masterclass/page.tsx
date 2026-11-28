@@ -1,5 +1,5 @@
 import { createPublicClient } from '@/app/lib/supabase/public'
-import MasterclassCard, { type MasterclassItem } from '@/components/MasterclassCard'
+import MasterclassCard, { mcYear, sortMasterclasses, type MasterclassItem } from '@/components/MasterclassCard'
 import AdminOnly from '@/components/AdminOnly'
 import { img } from '@/lib/img'
 
@@ -19,9 +19,9 @@ export default async function MasterclassPage() {
     .from('masterclasses')
     .select('id,date,professor,event,piece,event_date,images,significance')
     .order('event_date', { ascending: false })
-  const items = (data || []) as MasterclassItem[]
+  const items = sortMasterclasses((data || []) as MasterclassItem[])
 
-  const yearOf = (m: MasterclassItem) => (m.event_date ? new Date(m.event_date).getFullYear() : 0)
+  const yearOf = mcYear
   const years = Array.from(new Set(items.map(yearOf))).sort((a, b) => b - a)
   const professors = new Set(items.map(m => normalize(m.professor))).size
   const featured = items[0]

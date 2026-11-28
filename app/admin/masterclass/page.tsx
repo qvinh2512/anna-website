@@ -62,10 +62,15 @@ export default function AdminMasterclassPage() {
 
   const save = async () => {
     setSaving(true)
+    // Tự điền ngày sắp xếp (event_date) từ ô Ngày dạng dd.mm.yyyy
+    const x = (form.date || '').match(/(\d{1,2})[./-](\d{1,2})[./-](\d{4})/)
+    const data = x
+      ? { ...form, event_date: `${x[3]}-${x[2].padStart(2, '0')}-${x[1].padStart(2, '0')}` }
+      : form
     if (editing?.id) {
-      await supabase.from('masterclasses').update(form).eq('id', editing.id)
+      await supabase.from('masterclasses').update(data).eq('id', editing.id)
     } else {
-      await supabase.from('masterclasses').insert(form)
+      await supabase.from('masterclasses').insert(data)
     }
     refreshSite()
     setSaving(false)

@@ -1,4 +1,5 @@
 import { createPublicClient as createClient } from '@/app/lib/supabase/public'
+import { sortMasterclasses } from '@/components/MasterclassCard'
 
 // Dữ liệu dùng chung cho trang chủ tiếng Việt (/) và tiếng Anh (/en)
 
@@ -22,7 +23,7 @@ export async function loadHomeData() {
     { data: videoRows },
   ] = await Promise.all([
     supabase.from('site_settings').select('key, value'),
-    supabase.from('masterclasses').select('*').order('event_date', { ascending: false }).limit(6),
+    supabase.from('masterclasses').select('*'),
     supabase.from('masterclasses').select('*', { count: 'exact', head: true }),
     supabase.from('posts').select('*').in('category_id', [1, 3, 4, 6]).eq('status', 'published')
       .order('created_at', { ascending: false }).limit(3),
@@ -79,7 +80,7 @@ export async function loadHomeData() {
 
   return {
     settings,
-    masterclasses: masterclasses || [],
+    masterclasses: sortMasterclasses(masterclasses || []).slice(0, 6),
     auto: { ...auto, nhacVienTextEn },
     latestPosts: latestPosts || [],
     video: {

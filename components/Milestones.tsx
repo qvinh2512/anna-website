@@ -1,5 +1,6 @@
 import { createPublicClient as createClient } from '@/app/lib/supabase/public'
 import { ACHIEVEMENTS, TYPE_LABEL } from '@/lib/achievements'
+import { mcDate, sortMasterclasses } from '@/components/MasterclassCard'
 
 const TX = {
   vi: {
@@ -20,10 +21,10 @@ export default async function Milestones({ lang = 'vi' }: { lang?: 'vi' | 'en' }
   const en = lang === 'en'
   const X = TX[lang]
   const supabase = createClient()
-  const { data: masterclasses } = await supabase
+  const { data: mcRows } = await supabase
     .from('masterclasses')
     .select('id,date,professor,event,event_date')
-    .order('event_date', { ascending: false })
+  const masterclasses = sortMasterclasses(mcRows || [])
 
   const awards = ACHIEVEMENTS.filter(a => a.type === 'award').length
   const years = Array.from(new Set(ACHIEVEMENTS.map(a => a.year))).sort((a, b) => b - a)
@@ -106,7 +107,7 @@ export default async function Milestones({ lang = 'vi' }: { lang?: 'vi' | 'en' }
                     {!en && m.event && <p className="text-xs text-gray-500 truncate">{m.event}</p>}
                   </div>
                   <span className="text-xs text-gray-400 flex-shrink-0">
-                    {en && m.event_date ? new Date(m.event_date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : m.date}
+                    {mcDate(m, lang)}
                   </span>
                 </a>
               ))}

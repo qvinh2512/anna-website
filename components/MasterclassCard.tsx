@@ -12,12 +12,22 @@ export type MasterclassItem = {
   significance?: string | null
 }
 
+// Ngày của buổi học: ưu tiên ô "Ngày" Anna gõ (dd.mm.yyyy), sau đó mới tới event_date
+export function mcTime(m: MasterclassItem): number {
+  const x = (m.date || '').match(/(\d{1,2})[./-](\d{1,2})[./-](\d{4})/)
+  if (x) return Date.UTC(+x[3], +x[2] - 1, +x[1])
+  return m.event_date ? new Date(m.event_date).getTime() : 0
+}
+export const mcYear = (m: MasterclassItem) => { const t = mcTime(m); return t ? new Date(t).getUTCFullYear() : 0 }
+export const sortMasterclasses = <T extends MasterclassItem>(list: T[]) => [...list].sort((a, b) => mcTime(b) - mcTime(a))
+
 export function mcDate(m: MasterclassItem, lang: 'vi' | 'en' = 'vi') {
-  if (m.event_date) {
-    const d = new Date(m.event_date)
+  const t = mcTime(m)
+  if (t) {
+    const d = new Date(t)
     return lang === 'en'
-      ? d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
-      : d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' }).replace(/\//g, '.')
+      ? d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
+      : d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' }).replace(/\//g, '.')
   }
   return m.date || ''
 }

@@ -1,6 +1,6 @@
 import { createPublicClient } from '@/app/lib/supabase/public'
 import LightboxGallery from '@/components/LightboxGallery'
-import MasterclassCard, { mcDate, type MasterclassItem } from '@/components/MasterclassCard'
+import MasterclassCard, { mcDate, mcTime, type MasterclassItem } from '@/components/MasterclassCard'
 import { img } from '@/lib/img'
 
 export const revalidate = 60
@@ -30,10 +30,9 @@ export default async function MasterclassDetailPage({ params }: { params: { id: 
     .from('masterclasses')
     .select('id,date,professor,event,piece,event_date,images,significance')
     .neq('id', mc.id)
-    .order('event_date', { ascending: false })
-    .limit(12)
+  const here = mcTime(mc)
   const more = ((others || []) as MasterclassItem[])
-    .sort((a, b) => Math.abs(+new Date(a.event_date || 0) - +new Date(mc.event_date || 0)) - Math.abs(+new Date(b.event_date || 0) - +new Date(mc.event_date || 0)))
+    .sort((a, b) => Math.abs(mcTime(a) - here) - Math.abs(mcTime(b) - here))
     .slice(0, 3)
 
   const images: string[] = mc.images || []
