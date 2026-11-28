@@ -53,7 +53,7 @@ export default function VideoPlayer({ videos }: { videos: VideoItem[] }) {
               <button key={v.id} onClick={() => setActive(v)}
                 className={`w-full text-left flex gap-3 p-2 rounded-xl transition-colors ${on ? 'bg-rose-50 ring-1 ring-rose-200' : 'hover:bg-white'}`}>
                 <div className="relative w-28 flex-shrink-0 aspect-video rounded-lg overflow-hidden bg-gray-200">
-                  {id && <img src={`https://i.ytimg.com/vi/${id}/mqdefault.jpg`} alt="" loading="lazy" className="w-full h-full object-cover" />}
+                  {id && <img src={`https://i.ytimg.com/vi/${id}/mqdefault.jpg`} alt="" className="w-full h-full object-cover" />}
                   {on && <div className="absolute inset-0 bg-black/40 flex items-center justify-center text-white text-xs font-medium">Đang phát</div>}
                 </div>
                 <div className="min-w-0 py-0.5">
