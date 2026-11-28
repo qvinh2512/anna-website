@@ -1,5 +1,6 @@
 import { createClient } from '../app/lib/supabase/server'
 import Link from 'next/link'
+import { visibleTags } from '@/lib/post-layout'
 
 function getYouTubeId(url: string) {
   if (!url) return null
@@ -106,7 +107,7 @@ export default async function PostList({ categoryId, basePath, title, emoji, sub
                       </div>
                       <div className="flex items-center justify-between mt-3">
                         <div className="flex flex-wrap gap-1">
-                          {(post.tags || []).slice(0,3).map((tag: string, i: number) => (
+                          {visibleTags(post.tags).slice(0,3).map((tag: string, i: number) => (
                             <span key={i} className="text-xs bg-gray-50 text-gray-400 px-2 py-0.5 rounded-full">#{tag}</span>
                           ))}
                         </div>

@@ -2,6 +2,8 @@
 import { useState } from 'react'
 import { createClient } from '../../../lib/supabase/client'
 import dynamic from 'next/dynamic'
+import LayoutPicker from '@/components/LayoutPicker'
+import { getLayout, visibleTags, withLayout, type PostLayout } from '@/lib/post-layout'
 
 const RichEditor = dynamic(() => import('../../../../components/RichEditor'), { ssr: false })
 
@@ -22,6 +24,7 @@ export default function NewPostPage() {
   const [youtube, setYoutube] = useState('')
   const [catId, setCatId]     = useState(1)
   const [tags, setTags]       = useState('')
+  const [layout, setLayout] = useState<PostLayout>('classic')
   // Ngày diễn ra sự kiện — mặc định hôm nay (giờ Việt Nam), có thể chọn ngày cũ
   const [eventDate, setEventDate] = useState(() => new Date(Date.now() + 7 * 3600 * 1000).toISOString().slice(0, 10))
   const [saving, setSaving]   = useState(false)
@@ -68,7 +71,7 @@ export default function NewPostPage() {
       content:      content || null,
       youtube_url:  youtube.trim() || null,
       images:       images.length > 0 ? images : null,
-      tags:         tags.split(',').map(t=>t.trim()).filter(Boolean),
+      tags:         withLayout(tags.split(',').map(t=>t.trim()).filter(Boolean), layout),
       status,
       published_at: new Date(`${eventDate}T12:00:00+07:00`).toISOString(),
     })
@@ -118,6 +121,9 @@ export default function NewPostPage() {
             {CATEGORIES.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
           </select>
         </div>
+
+        {/* Bố cục */}
+        <LayoutPicker value={layout} onChange={setLayout} />
 
         {/* Ngày diễn ra */}
         <div>

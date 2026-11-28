@@ -3,6 +3,8 @@ import { useState, useEffect } from 'react'
 import { createClient } from '../../../lib/supabase/client'
 import { useParams, useRouter } from 'next/navigation'
 import dynamic from 'next/dynamic'
+import LayoutPicker from '@/components/LayoutPicker'
+import { getLayout, visibleTags, withLayout, type PostLayout } from '@/lib/post-layout'
 
 const RichEditor = dynamic(() => import('../../../../components/RichEditor'), { ssr: false })
 
@@ -29,6 +31,7 @@ export default function EditPostPage() {
   const [youtube, setYoutube] = useState('')
   const [catId, setCatId] = useState(1)
   const [tags, setTags] = useState('')
+  const [layout, setLayout] = useState<PostLayout>('classic')
   const [images, setImages] = useState<string[]>([])
   const [status, setStatus] = useState('published')
   const [eventDate, setEventDate] = useState('')
@@ -42,7 +45,8 @@ export default function EditPostPage() {
           setExcerpt(data.excerpt || '')
           setYoutube(data.youtube_url || '')
           setCatId(data.category_id || 1)
-          setTags((data.tags || []).join(', '))
+          setTags(visibleTags(data.tags).join(', '))
+          setLayout(getLayout(data.tags))
           setImages(data.images || [])
           setStatus(data.status || 'published')
           const d = data.published_at || data.created_at
@@ -73,7 +77,7 @@ export default function EditPostPage() {
       youtube_url: youtube.trim() || null,
       images: images.length > 0 ? images : null,
       category_id: catId,
-      tags: tags.split(',').map(t => t.trim()).filter(Boolean),
+      tags: withLayout(tags.split(',').map(t => t.trim()).filter(Boolean), layout),
       status: newStatus,
       published_at: eventDate ? new Date(`${eventDate}T12:00:00+07:00`).toISOString() : new Date().toISOString(),
     }).eq('id', params.id)
@@ -126,6 +130,7 @@ export default function EditPostPage() {
           </select>
         </div>
 
+        <LayoutPicker value={layout} onChange={setLayout} />
         <div>
 
           <label className="block text-xs text-gray-400 uppercase tracking-wide mb-1">📅 Ngày diễn ra sự kiện</label>

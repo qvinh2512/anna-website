@@ -1,4 +1,5 @@
 import { createClient } from '../lib/supabase/server'
+import { visibleTags } from '@/lib/post-layout'
 
 function getYouTubeId(url: string) {
   if (!url) return null
@@ -110,7 +111,7 @@ export default async function NhatKyPage() {
                       <div className="flex items-center justify-between mt-3">
                         {/* Tags */}
                         <div className="flex flex-wrap gap-1">
-                          {(post.tags || []).slice(0,3).map((tag: string, i: number) => (
+                          {visibleTags(post.tags).slice(0,3).map((tag: string, i: number) => (
                             <span key={i} className="text-xs bg-rose-50 text-rose-400 px-2 py-0.5 rounded-full">
                               #{tag}
                             </span>

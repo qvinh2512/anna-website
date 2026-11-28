@@ -60,3 +60,9 @@ body {
   .post-content { font-size: 1rem; }
   .post-content img[data-align="left"], .post-content img[data-align="right"] { float: none; display: block; width: 100% !important; margin: 1.2em 0; }
 }
+
+/* Chữ cái đầu lớn cho bài bố cục Cổ điển / Tạp chí / Chia đôi */
+.post-content.dropcap > p:first-child::first-letter {
+  float: left; font-family: 'Playfair Display', serif; font-size: 3.6em; line-height: 0.85;
+  margin: 0.08em 0.12em 0 0; color: #e11d48; font-weight: 600;
+}
