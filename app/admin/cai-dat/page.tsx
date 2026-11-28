@@ -1,6 +1,7 @@
 'use client'
 import { useState, useEffect } from 'react'
 import { createClient } from '../../lib/supabase/client'
+import { refreshSite } from '@/lib/refresh-site'
 
 type Settings = Record<string, string>
 
@@ -124,6 +125,7 @@ export default function CaiDatPage() {
     }
     setSaving(null)
     setSaved(sectionId)
+    refreshSite()
     setTimeout(() => setSaved(null), 2000)
   }
 

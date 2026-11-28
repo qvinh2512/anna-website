@@ -4,6 +4,7 @@ import { createClient } from '../../../lib/supabase/client'
 import dynamic from 'next/dynamic'
 import LayoutPicker from '@/components/LayoutPicker'
 import { getLayout, visibleTags, withLayout, type PostLayout } from '@/lib/post-layout'
+import { refreshSite } from '@/lib/refresh-site'
 
 const RichEditor = dynamic(() => import('../../../../components/RichEditor'), { ssr: false })
 
@@ -77,7 +78,7 @@ export default function NewPostPage() {
     })
 
     if (error) { alert('Lỗi: ' + error.message) }
-    else { setDone(true) }
+    else { setDone(true); refreshSite() }
     setSaving(false)
   }
 

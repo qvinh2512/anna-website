@@ -1,4 +1,4 @@
-import { createClient } from '@/app/lib/supabase/client'
+import { createPublicClient as createClient } from '@/app/lib/supabase/public'
 
 // Dữ liệu dùng chung cho trang chủ tiếng Việt (/) và tiếng Anh (/en)
 
@@ -13,42 +13,26 @@ const THU_TU = ['nhất', 'hai', 'ba', 'tư', 'năm', 'sáu', 'bảy', 'tám', '
 export async function loadHomeData() {
   const supabase = createClient()
 
-  const { data: settingsRows } = await supabase
-    .from('site_settings')
-    .select('key, value')
+  // Tải tất cả dữ liệu cùng lúc (song song) thay vì lần lượt
+  const [
+    { data: settingsRows },
+    { data: masterclasses },
+    { count: masterclassCount },
+    { data: latestPosts },
+    { data: videoRows },
+  ] = await Promise.all([
+    supabase.from('site_settings').select('key, value'),
+    supabase.from('masterclasses').select('*').order('event_date', { ascending: false }).limit(6),
+    supabase.from('masterclasses').select('*', { count: 'exact', head: true }),
+    supabase.from('posts').select('*').in('category_id', [1, 3, 4, 6]).eq('status', 'published')
+      .order('created_at', { ascending: false }).limit(3),
+    supabase.from('videos').select('title,youtube_url').order('sort_order').order('created_at', { ascending: false }).limit(1),
+  ])
 
   const settings: Record<string, string> = {}
   for (const row of settingsRows || []) {
     settings[row.key] = row.value
   }
-
-  const { data: masterclasses } = await supabase
-    .from('masterclasses')
-    .select('*')
-    .order('event_date', { ascending: false })
-    .limit(6)
-
-  // Đếm tổng số Masterclass thật trong database
-  const { count: masterclassCount } = await supabase
-    .from('masterclasses')
-    .select('*', { count: 'exact', head: true })
-
-  // Bài viết mới nhất (Nhật ký, Nghệ thuật, Học thuật, Xã hội)
-  const { data: latestPosts } = await supabase
-    .from('posts')
-    .select('*')
-    .in('category_id', [1, 3, 4, 6])
-    .eq('status', 'published')
-    .order('created_at', { ascending: false })
-    .limit(3)
-
-  // Video nổi bật (video đầu tiên trong Quản lý Video)
-  const { data: videoRows } = await supabase
-    .from('videos')
-    .select('title,youtube_url')
-    .order('sort_order')
-    .order('created_at', { ascending: false })
-    .limit(1)
 
   // ===== TỰ TÍNH THEO NGÀY HIỆN TẠI (giờ Việt Nam) =====
   const now = new Date(Date.now() + 7 * 60 * 60 * 1000)

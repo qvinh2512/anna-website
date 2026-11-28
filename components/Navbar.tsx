@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState, useEffect } from 'react';
 import { Menu, X, Moon, Sun, User } from 'lucide-react';
+import { createClient } from '../app/lib/supabase/client';
 
 const LINKS = [
   { href: '/nhat-ky',    label: 'Nhật ký' },
@@ -28,8 +29,24 @@ const LINKS_EN = [
 // Cặp trang tương ứng Việt ↔ Anh
 const PAIRS: [string, string][] = [['/thanh-tich', '/en/milestones'], ['/', '/en']];
 
-export default function Navbar({ user, profile }: any) {
+export default function Navbar() {
   const pathname = usePathname() || '/';
+  const [user, setUser] = useState<any>(null);
+  const [profile, setProfile] = useState<any>(null);
+
+  // Lấy trạng thái đăng nhập ngay trên trình duyệt (không làm chậm máy chủ)
+  useEffect(() => {
+    const sb = createClient();
+    const load = async (u: any) => {
+      setUser(u || null);
+      if (!u) { setProfile(null); return; }
+      const { data } = await sb.from('profiles').select('full_name,role').eq('id', u.id).single();
+      setProfile(data);
+    };
+    sb.auth.getSession().then(({ data }) => load(data.session?.user));
+    const { data: sub } = sb.auth.onAuthStateChange((_e, session) => load(session?.user));
+    return () => sub.subscription.unsubscribe();
+  }, []);
   const [isOpen, setIsOpen] = useState(false);
   const [isDark, setIsDark] = useState(false);
 

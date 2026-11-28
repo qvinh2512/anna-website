@@ -1,6 +1,7 @@
 'use client'
 import { useState, useEffect } from 'react'
 import { createClient } from '../../lib/supabase/client'
+import { refreshSite } from '@/lib/refresh-site'
 
 type Section = { key: string; icon: string; label: string; color: string; title: string; body: string }
 
@@ -41,6 +42,7 @@ export default function AdminGioiThieuPage() {
       setSections(prev => prev.map(s => s.key === editing.key ? { ...s, ...editing } : s))
       setEditing(null)
       setToast('✅ Đã lưu! Trang chủ sẽ cập nhật ngay.')
+      refreshSite()
     }
     setTimeout(() => setToast(''), 4000)
   }

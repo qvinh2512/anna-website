@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import './globals.css'
 import { Toaster } from 'react-hot-toast'
-import { createClient } from './lib/supabase/server'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 
@@ -13,13 +12,10 @@ export const metadata: Metadata = {
   },
 }
 
-export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const supabase = createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  const { data: profile } = user ? await supabase
-    .from('profiles').select('full_name,role').eq('id', user.id).single() 
-    : { data: null }
+// Trang công khai được dựng sẵn, làm mới tối đa mỗi 60 giây
+export const revalidate = 60
 
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="vi" className="scroll-smooth">
       <head>
@@ -27,7 +23,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
       </head>
       <body className="min-h-screen bg-[#fdfaf5] dark:bg-gray-950 text-gray-900 dark:text-gray-100">
-        <Navbar user={user} profile={profile} />
+        <Navbar />
         
         <main className="pt-16">
           {children}

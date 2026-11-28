@@ -1,5 +1,6 @@
 'use client'
 import { useState, useEffect, useCallback, useRef } from 'react'
+import { img } from '@/lib/img'
 
 export default function LightboxGallery({ images }: { images: string[] }) {
   const [index, setIndex] = useState<number | null>(null)
@@ -11,13 +12,14 @@ export default function LightboxGallery({ images }: { images: string[] }) {
     const results: boolean[] = new Array(images.length).fill(true)
     let loaded = 0
     images.forEach((src, i) => {
-      const img = new Image()
-      img.onload = () => {
-        results[i] = img.naturalHeight > img.naturalWidth
+      const probe = new Image()
+      probe.onload = () => {
+        results[i] = probe.naturalHeight > probe.naturalWidth
         loaded++
         if (loaded === images.length) setOrientations([...results])
       }
-      img.src = src
+      // Chỉ cần ảnh nhỏ để biết ảnh dọc hay ngang
+      probe.src = img(src, 384)
     })
   }, [images])
 
@@ -73,7 +75,7 @@ export default function LightboxGallery({ images }: { images: string[] }) {
       onClick={() => openImage(i)}
       className={`rounded-xl overflow-hidden shadow-md cursor-pointer hover:shadow-xl hover:scale-[1.02] transition-all relative group ${extraClass}`}
       style={style}>
-      <img src={src} alt={`Ảnh ${i + 1}`} className="w-full h-full object-cover block select-none" draggable={false} />
+      <img src={img(src, 828)} loading="lazy" alt={`Ảnh ${i + 1}`} className="w-full h-full object-cover block select-none" draggable={false} />
       <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all flex items-center justify-center">
         <span className="text-white text-2xl opacity-0 group-hover:opacity-100 transition-opacity">🔍</span>
       </div>
@@ -85,7 +87,7 @@ export default function LightboxGallery({ images }: { images: string[] }) {
       <div className="flex justify-center">
         <div onClick={() => openImage(0)}
           className="rounded-xl overflow-hidden shadow-md cursor-pointer hover:shadow-xl transition-all relative group max-w-lg w-full">
-          <img src={images[0]} alt="Ảnh 1" className="w-full h-auto block select-none" draggable={false} />
+          <img src={img(images[0], 1200)} alt="Ảnh 1" className="w-full h-auto block select-none" draggable={false} />
           <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all flex items-center justify-center">
             <span className="text-white text-2xl opacity-0 group-hover:opacity-100">🔍</span>
           </div>
@@ -154,7 +156,7 @@ export default function LightboxGallery({ images }: { images: string[] }) {
 
           <div className="w-full max-w-4xl max-h-[85vh] px-16 flex items-center justify-center"
             onClick={e => e.stopPropagation()}>
-            <img src={images[index]} alt={`Ảnh ${index + 1}`}
+            <img src={img(images[index], 1920)} alt={`Ảnh ${index + 1}`}
               className="max-w-full max-h-[85vh] object-contain rounded-xl shadow-2xl select-none"
               draggable={false} />
           </div>

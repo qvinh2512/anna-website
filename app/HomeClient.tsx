@@ -1,5 +1,6 @@
 'use client'
 import { useState } from 'react'
+import { img } from '@/lib/img'
 
 type Settings = Record<string, string>
 type Masterclass = {
@@ -259,7 +260,7 @@ export default function HomeClient({ settings, masterclasses, auto, latestPosts,
                     className="group bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col">
                     <div className="aspect-[16/10] bg-gradient-to-br from-gray-100 to-gray-200 overflow-hidden">
                       {cover
-                        ? <img src={cover} alt={p.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                        ? <img src={img(cover, 640)} loading="lazy" alt={p.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                         : <div className="w-full h-full flex items-center justify-center text-4xl opacity-40">🎻</div>}
                     </div>
                     <div className="p-5 flex-1 flex flex-col">

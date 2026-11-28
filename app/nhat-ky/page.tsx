@@ -1,5 +1,7 @@
-import { createClient } from '../lib/supabase/server'
+import { createPublicClient as createClient } from '@/app/lib/supabase/public'
+import AdminOnly from '@/components/AdminOnly'
 import { visibleTags } from '@/lib/post-layout'
+import { img } from '@/lib/img'
 
 function getYouTubeId(url: string) {
   if (!url) return null
@@ -9,19 +11,17 @@ function getYouTubeId(url: string) {
 
 export default async function NhatKyPage() {
   const supabase = createClient()
-  const { data: { user } } = await supabase.auth.getUser()
 
-  const { data: settingsData } = await supabase.from('site_settings').select('key,value')
+  const [{ data: settingsData }, { data: posts }] = await Promise.all([
+    supabase.from('site_settings').select('key,value'),
+    supabase.from('posts').select('*').eq('category_id', 1).eq('status', 'published')
+      .order('published_at', { ascending: false }),
+  ])
   const s: Record<string, string> = {}
   if (settingsData) settingsData.forEach(d => { s[d.key] = d.value || '' })
   const menuName = s['menu_nhatky'] || 'Nhật Ký'
 
-  const { data: posts } = await supabase
-    .from('posts')
-    .select('*')
-    .eq('category_id', 1)
-    .eq('status', 'published')
-    .order('published_at', { ascending: false })
+
 
   return (
     <div style={{backgroundColor:'#fffbf5'}} className="min-h-screen">
@@ -34,14 +34,14 @@ export default async function NhatKyPage() {
 <p className="text-gray-500 text-sm">Những trang nhật ký hằng ngày của Anna — suy nghĩ, cảm xúc và kỷ niệm.</p>
         </div>
 
-        {user && (
+        <AdminOnly>
           <div className="mb-8">
             <a href="/admin/bai-viet/moi"
               className="inline-block px-6 py-2.5 bg-rose-500 text-white rounded-full text-sm hover:bg-rose-600 transition-colors">
               + Viết bài mới
             </a>
           </div>
-        )}
+        </AdminOnly>
 
         {!posts || posts.length === 0 ? (
           <div className="text-center py-24 text-gray-400">
@@ -70,7 +70,7 @@ export default async function NhatKyPage() {
                     {/* Ảnh nhỏ bên trái */}
                     {coverImage && (
                       <div className="flex-shrink-0 w-36 sm:w-48">
-                        <img src={coverImage} alt={post.title}
+                        <img src={img(coverImage, 640)} loading="lazy" alt={post.title}
                           className="w-full h-full object-cover" style={{minHeight:'120px',maxHeight:'160px'}} />
                       </div>
                     )}

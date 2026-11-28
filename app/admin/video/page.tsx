@@ -1,6 +1,7 @@
 'use client'
 import { useState, useEffect } from 'react'
 import { createClient } from '../../lib/supabase/client'
+import { refreshSite } from '@/lib/refresh-site'
 
 type Video = {
   id: string
@@ -52,6 +53,7 @@ export default function AdminVideoPage() {
     if (error) { alert('Lỗi: ' + error.message) }
     else {
       setTitle(''); setUrl(''); setShowForm(false)
+      refreshSite()
       load()
     }
     setSaving(false)
@@ -60,6 +62,7 @@ export default function AdminVideoPage() {
   const remove = async (id: string) => {
     if (!confirm('Xóa video này?')) return
     await supabase.from('videos').delete().eq('id', id)
+    refreshSite()
     load()
   }
 

@@ -1,4 +1,4 @@
-import { createClient } from '@/app/lib/supabase/client'
+import { createPublicClient as createClient } from '@/app/lib/supabase/public'
 import { ACHIEVEMENTS, TYPE_LABEL } from '@/lib/achievements'
 
 const TX = {

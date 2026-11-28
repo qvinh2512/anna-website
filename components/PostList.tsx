@@ -1,6 +1,8 @@
-import { createClient } from '../app/lib/supabase/server'
+import { createPublicClient as createClient } from '@/app/lib/supabase/public'
+import AdminOnly from '@/components/AdminOnly'
 import Link from 'next/link'
 import { visibleTags } from '@/lib/post-layout'
+import { img } from '@/lib/img'
 
 function getYouTubeId(url: string) {
   if (!url) return null
@@ -20,19 +22,17 @@ type Props = {
 
 export default async function PostList({ categoryId, basePath, title, emoji, subtitle, color, settingKey }: Props) {
   const supabase = createClient()
-  const { data: { user } } = await supabase.auth.getUser()
 
-  const { data: settingsData } = await supabase.from('site_settings').select('key,value')
+  const [{ data: settingsData }, { data: posts }] = await Promise.all([
+    supabase.from('site_settings').select('key,value'),
+    supabase.from('posts').select('*').eq('category_id', categoryId).eq('status', 'published')
+      .order('published_at', { ascending: false }),
+  ])
   const s: Record<string, string> = {}
   if (settingsData) settingsData.forEach(d => { s[d.key] = d.value || '' })
   const displayTitle = settingKey ? (s[settingKey] || title) : title
 
-  const { data: posts } = await supabase
-    .from('posts')
-    .select('*')
-    .eq('category_id', categoryId)
-    .eq('status', 'published')
-    .order('published_at', { ascending: false })
+
 
   return (
     <div style={{backgroundColor:'#fffbf5'}} className="min-h-screen">
@@ -45,14 +45,14 @@ export default async function PostList({ categoryId, basePath, title, emoji, sub
           <p className="text-gray-500 text-sm">{subtitle}</p>
         </div>
 
-        {user && (
+        <AdminOnly>
           <div className="mb-8">
             <a href="/admin/bai-viet/moi"
               className={`inline-block px-6 py-2.5 bg-${color}-500 text-white rounded-full text-sm hover:bg-${color}-600 transition-colors`}>
               + Viết bài mới
             </a>
           </div>
-        )}
+        </AdminOnly>
 
         {!posts || posts.length === 0 ? (
           <div className="text-center py-24 text-gray-400">
@@ -79,7 +79,7 @@ export default async function PostList({ categoryId, basePath, title, emoji, sub
                   <div className="flex">
                     {coverImage && (
                       <div className="flex-shrink-0 w-36 sm:w-48">
-                        <img src={coverImage} alt={post.title}
+                        <img src={img(coverImage, 640)} loading="lazy" alt={post.title}
                           className="w-full h-full object-cover" style={{minHeight:'120px',maxHeight:'160px'}} />
                       </div>
                     )}

@@ -5,6 +5,7 @@ import { useParams, useRouter } from 'next/navigation'
 import dynamic from 'next/dynamic'
 import LayoutPicker from '@/components/LayoutPicker'
 import { getLayout, visibleTags, withLayout, type PostLayout } from '@/lib/post-layout'
+import { refreshSite } from '@/lib/refresh-site'
 
 const RichEditor = dynamic(() => import('../../../../components/RichEditor'), { ssr: false })
 
@@ -82,7 +83,7 @@ export default function EditPostPage() {
       published_at: eventDate ? new Date(`${eventDate}T12:00:00+07:00`).toISOString() : new Date().toISOString(),
     }).eq('id', params.id)
     if (error) { alert('Lỗi: ' + error.message) }
-    else { setDone(true) }
+    else { setDone(true); refreshSite() }
     setSaving(false)
   }
 

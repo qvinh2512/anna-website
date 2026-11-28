@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useState, useRef } from 'react'
 import { createClient } from '../../lib/supabase/client'
+import { refreshSite } from '@/lib/refresh-site'
 
 type Masterclass = {
   id: string
@@ -66,6 +67,7 @@ export default function AdminMasterclassPage() {
     } else {
       await supabase.from('masterclasses').insert(form)
     }
+    refreshSite()
     setSaving(false)
     closeModal()
     load()
@@ -74,6 +76,7 @@ export default function AdminMasterclassPage() {
   const del = async (id: string) => {
     if (!confirm('Xoá masterclass này?')) return
     await supabase.from('masterclasses').delete().eq('id', id)
+    refreshSite()
     load()
   }
 
