@@ -1,6 +1,7 @@
 'use client'
 import { useState } from 'react'
 import { img } from '@/lib/img'
+import MasterclassCard from '@/components/MasterclassCard'
 
 type Settings = Record<string, string>
 type Masterclass = {
@@ -45,6 +46,15 @@ type Post = {
 }
 
 type Video = { title: string; youtube_url: string } | null
+
+const ACCENT: Record<string, { soft: string; text: string; bar: string }> = {
+  'from-rose-400':    { soft: 'bg-rose-50',    text: 'text-rose-500',    bar: 'bg-rose-400' },
+  'from-amber-400':   { soft: 'bg-amber-50',   text: 'text-amber-600',   bar: 'bg-amber-400' },
+  'from-emerald-400': { soft: 'bg-emerald-50', text: 'text-emerald-600', bar: 'bg-emerald-400' },
+  'from-blue-400':    { soft: 'bg-blue-50',    text: 'text-blue-600',    bar: 'bg-blue-400' },
+  'from-pink-400':    { soft: 'bg-pink-50',    text: 'text-pink-500',    bar: 'bg-pink-400' },
+  'from-violet-400':  { soft: 'bg-violet-50',  text: 'text-violet-600',  bar: 'bg-violet-400' },
+}
 
 const CAT: Record<number, { path: string; label: string; labelEn: string; color: string }> = {
   1: { path: 'nhat-ky',    label: 'Nhật ký',    labelEn: 'Diary',     color: 'text-rose-500 bg-rose-50' },
@@ -221,22 +231,24 @@ export default function HomeClient({ settings, masterclasses, auto, latestPosts,
       </section>
 
       {/* CHUYÊN MỤC */}
-      <section className="py-16 lg:py-20 bg-gradient-to-b from-gray-100 to-white">
+      <section className="py-16 lg:py-20 bg-[#fffbf5]">
         <div className="max-w-6xl mx-auto px-6">
-          <p className="text-rose-500 text-xs tracking-widest uppercase mb-2">{T.exploreKicker}</p>
-          <h2 className="text-3xl mb-8 lg:mb-10" style={{fontFamily:"'Playfair Display',serif"}}>{T.exploreTitle}</h2>
+          <p className="text-rose-500 text-xs tracking-[0.25em] uppercase mb-2">{T.exploreKicker}</p>
+          <h2 className="text-3xl lg:text-4xl mb-8 lg:mb-10" style={{fontFamily:"'Playfair Display',serif"}}>{T.exploreTitle}</h2>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 lg:gap-4">
-            {categories.map(cat => (
-              <a key={cat.href} href={cat.href}
-                className={`group relative bg-gradient-to-br ${cat.from} ${cat.to}
-                  rounded-2xl p-4 lg:p-5 text-center text-white shadow-lg hover:shadow-2xl
-                  transform hover:-translate-y-2 hover:scale-105 transition-all duration-300 cursor-pointer border border-white/20`}>
-                <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-white/20 to-transparent pointer-events-none" />
-                <span className="text-3xl lg:text-4xl block mb-2 lg:mb-3 drop-shadow-md">{cat.icon}</span>
-                <span className="font-semibold text-xs lg:text-sm block mb-1 drop-shadow">{cat.label}</span>
-                <span className="text-xs text-white/80 hidden sm:block">{cat.desc}</span>
-              </a>
-            ))}
+            {categories.map(cat => {
+              const accent = ACCENT[cat.from] || ACCENT['from-rose-400']
+              return (
+                <a key={cat.href} href={cat.href}
+                  className="group relative bg-white rounded-2xl p-5 border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden">
+                  <span className={`absolute inset-x-0 top-0 h-1 ${accent.bar} scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300`} />
+                  <span className={`w-11 h-11 rounded-xl ${accent.soft} flex items-center justify-center text-2xl mb-4`}>{cat.icon}</span>
+                  <span className="block font-semibold text-gray-900 text-sm mb-1" style={{fontFamily:"'Playfair Display',serif"}}>{cat.label}</span>
+                  <span className="block text-xs text-gray-400 leading-snug">{cat.desc}</span>
+                  <span className={`block text-xs mt-3 ${accent.text} opacity-0 group-hover:opacity-100 transition-opacity`}>→</span>
+                </a>
+              )
+            })}
           </div>
         </div>
       </section>
@@ -290,39 +302,17 @@ export default function HomeClient({ settings, masterclasses, auto, latestPosts,
       )}
 
       {/* MASTERCLASS */}
-      <section className="py-12 lg:py-16 bg-white">
+      <section className="py-14 lg:py-20 bg-white border-y border-gray-100">
         <div className="max-w-6xl mx-auto px-6">
-          <div className="flex items-end justify-between mb-6 lg:mb-8">
+          <div className="flex items-end justify-between mb-8">
             <div>
-              <p className="text-amber-600 text-xs tracking-widest uppercase mb-2">{T.mcKicker}</p>
-              <h2 className="text-2xl lg:text-3xl" style={{fontFamily:"'Playfair Display',serif"}}>{T.mcTitle[0]} <em>{T.mcTitle[1]}</em></h2>
+              <p className="text-amber-600 text-xs tracking-[0.25em] uppercase mb-2">{T.mcKicker}</p>
+              <h2 className="text-3xl lg:text-4xl" style={{fontFamily:"'Playfair Display',serif"}}>{T.mcTitle[0]} <em>{T.mcTitle[1]}</em></h2>
             </div>
             <a href="/masterclass" className="text-sm text-rose-500 hover:underline">{T.viewAll}</a>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {masterclasses.length > 0 ? masterclasses.map(m => (
-              <a key={m.id} href={`/am-nhac/masterclass/${m.id}`}
-                className={`border-2 ${colorMap[m.color] || colorMap.rose} rounded-2xl p-5 shadow-md hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300 block`}>
-                <p className="text-xs text-gray-400 uppercase tracking-wide mb-2">{m.date}</p>
-                <h3 className="font-semibold text-gray-900 mb-1" style={{fontFamily:"'Playfair Display',serif"}}>{m.professor}</h3>
-                {!en && <p className="text-xs text-gray-500 mb-3">{m.event}</p>}
-                {m.piece && (
-                  <div className="bg-white rounded-lg px-3 py-2 text-xs text-gray-700 italic border border-gray-100 mb-3">
-                    🎵 {m.piece}
-                  </div>
-                )}
-                <p className="text-xs text-rose-400">{T.viewDetail}</p>
-              </a>
-            )) : (
-              [1,2,3].map(i => (
-                <div key={i} className="border-2 border-gray-100 bg-gray-50 rounded-2xl p-5 animate-pulse">
-                  <div className="h-3 bg-gray-200 rounded w-20 mb-3" />
-                  <div className="h-4 bg-gray-200 rounded w-3/4 mb-2" />
-                  <div className="h-3 bg-gray-200 rounded w-1/2 mb-4" />
-                  <div className="h-8 bg-gray-200 rounded" />
-                </div>
-              ))
-            )}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {masterclasses.slice(0, 3).map(m => <MasterclassCard key={m.id} m={m as any} lang={lang} />)}
           </div>
         </div>
       </section>

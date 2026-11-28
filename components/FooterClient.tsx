@@ -63,28 +63,23 @@ export default function FooterClient({ settings }: { settings: Record<string, st
           {/* Theo dõi */}
           <div className="md:col-span-3">
             <h4 className="font-semibold mb-6 text-lg">{en ? 'Follow Anna' : 'Theo dõi Anna'}</h4>
-            <div className="space-y-3 text-[15px]">
-              {settings.social_youtube && (
-                <a href={settings.social_youtube} target="_blank" className="hover:text-pink-600 transition-colors flex items-center gap-2">
-                  → YouTube
+            <div className="flex flex-wrap gap-2">
+              {[
+                ['YouTube', settings.social_youtube || 'https://www.youtube.com/@AnnaDuyenAn', 'hover:bg-red-500 hover:border-red-500'],
+                ['Facebook', settings.social_facebook, 'hover:bg-blue-600 hover:border-blue-600'],
+                ['Instagram', settings.social_instagram, 'hover:bg-pink-500 hover:border-pink-500'],
+              ].filter(([, url]) => url).map(([name, url, hov]) => (
+                <a key={name} href={url} target="_blank" rel="noopener"
+                  className={`text-sm px-4 py-2 rounded-full border border-gray-200 dark:border-gray-700 hover:text-white transition-colors ${hov}`}>
+                  {name}
                 </a>
-              )}
-              {settings.social_instagram && (
-                <a href={settings.social_instagram} target="_blank" className="hover:text-pink-600 transition-colors flex items-center gap-2">
-                  → Instagram
-                </a>
-              )}
-              {settings.social_facebook && (
-                <a href={settings.social_facebook} target="_blank" className="hover:text-pink-600 transition-colors flex items-center gap-2">
-                  → Facebook
-                </a>
-              )}
+              ))}
             </div>
           </div>
         </div>
 
         <div className="mt-16 pt-8 border-t border-gray-200 dark:border-gray-800 text-center text-sm text-gray-500">
-          © 2026 Anna Duyên An • All Rights Reserved
+          © {new Date().getFullYear()} Anna Duyên An · {en ? 'All rights reserved' : 'Bảo lưu mọi quyền'}
         </div>
       </div>
     </footer>

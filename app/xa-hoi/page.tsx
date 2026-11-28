@@ -2,7 +2,7 @@ import PostList from '../../components/PostList'
 
 export default function XaHoi() {
   return (
-    <PostList
+    <PostList kicker="Cộng đồng · Từ thiện"
       categoryId={6}
       basePath="xa-hoi"
       title="Xã hội"

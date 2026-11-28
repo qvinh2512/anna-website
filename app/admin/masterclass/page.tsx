@@ -150,7 +150,7 @@ export default function AdminMasterclassPage() {
                 {mc.significance && <span>💭 Cảm nhận</span>}
               </div>
               <div className="flex gap-2 flex-wrap">
-                <a href={`/am-nhac/masterclass/${mc.id}`} target="_blank"
+                <a href={`/masterclass/${mc.id}`} target="_blank"
                   className="text-xs px-3 py-1.5 border border-gray-200 rounded-full text-gray-500 hover:bg-gray-50">
                   👁 Xem
                 </a>
