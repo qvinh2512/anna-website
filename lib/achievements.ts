@@ -37,6 +37,14 @@ export const ACHIEVEMENTS: Achievement[] = [
     image: '/thanh-tich-nhacvien.jpg',
   },
   {
+    date: '08.2025', dateEn: 'Aug 2025', year: 2025, type: 'performance',
+    title: 'Global Arts Festival 2025 — Singapore',
+    titleEn: 'Global Arts Festival 2025 — Singapore',
+    detail: 'Tham gia liên hoan do Global Strings Federation tổ chức; biểu diễn cùng các bạn tại Jewel Changi',
+    detailEn: 'Took part in the festival organised by the Global Strings Federation, performing with fellow young musicians at Jewel Changi',
+    image: '/ghi-nhan-gsf-2025.jpg',
+  },
+  {
     date: 'Hè 2025', dateEn: 'Summer 2025', year: 2025, type: 'study',
     title: 'Trại hè Slide on Strings 2025 — lần thứ ba',
     titleEn: 'Slide on Strings Summer Camp 2025 — third year',
