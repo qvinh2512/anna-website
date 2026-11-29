@@ -1,5 +1,5 @@
 import { createPublicClient as createClient } from '@/app/lib/supabase/public'
-import { ACHIEVEMENTS, TYPE_LABEL } from '@/lib/achievements'
+import { ACHIEVEMENTS as DEFAULT_ACHIEVEMENTS, TYPE_LABEL, type Achievement } from '@/lib/achievements'
 import { mcDate, sortMasterclasses } from '@/components/MasterclassCard'
 
 const TX = {
@@ -21,9 +21,16 @@ export default async function Milestones({ lang = 'vi' }: { lang?: 'vi' | 'en' }
   const en = lang === 'en'
   const X = TX[lang]
   const supabase = createClient()
-  const { data: mcRows } = await supabase
-    .from('masterclasses')
-    .select('id,date,professor,event,event_date')
+  const [{ data: mcRows }, { data: achRow }] = await Promise.all([
+    supabase.from('masterclasses').select('id,date,professor,event,event_date'),
+    supabase.from('site_settings').select('value').eq('key', 'achievements_json').maybeSingle(),
+  ])
+  // Danh sách Ghi nhận: lấy từ Admin → Ghi nhận; nếu chưa có thì dùng danh sách mặc định
+  let ACHIEVEMENTS: Achievement[] = DEFAULT_ACHIEVEMENTS
+  try {
+    const parsed = achRow?.value ? JSON.parse(achRow.value) : null
+    if (Array.isArray(parsed) && parsed.length) ACHIEVEMENTS = parsed
+  } catch {}
   const masterclasses = sortMasterclasses(mcRows || [])
 
   const awards = ACHIEVEMENTS.filter(a => a.type === 'award').length

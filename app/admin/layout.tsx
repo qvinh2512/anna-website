@@ -17,6 +17,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             ['📝 Bài viết',         '/admin/bai-viet'],
             ['✏️ Viết bài mới',     '/admin/bai-viet/moi'],
             ['🎻 Masterclass',      '/admin/masterclass'],
+            ['🏆 Ghi nhận',         '/admin/ghi-nhan'],
       ['🎬 Video',            '/admin/video'],
             ['⭐ Giới thiệu',       '/admin/gioi-thieu'],
             ['👤 Thành viên',       '/admin/thanh-vien'],
