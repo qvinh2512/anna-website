@@ -24,15 +24,25 @@ export default function ThanhVienPage() {
       .then(({ data }) => { if (data) setMembers(data as any); setLoading(false) })
   }, [])
 
-  const toggleApprove = async (id: string, current: boolean) => {
-    await supabase.from('profiles').update({ is_approved: !current }).eq('id', id)
-    setMembers(m => m.map(x => x.id === id ? { ...x, is_approved: !current } : x))
+  // Lưu qua hàm admin_update_member (Supabase) để chắc chắn ghi được vào CSDL;
+  // chỉ cập nhật màn hình khi đã lưu thật, nếu không thì báo lỗi.
+  const save = async (id: string, patch: { is_approved?: boolean; role?: string }) => {
+    const { error } = await supabase.rpc('admin_update_member', {
+      p_id: id,
+      p_approved: patch.is_approved ?? null,
+      p_role: patch.role ?? null,
+    })
+    if (!error) {
+      setMembers(m => m.map(x => x.id === id ? { ...x, ...patch } : x))
+      return
+    }
+    // Dự phòng nếu chưa có hàm: cập nhật trực tiếp và kiểm tra có ghi được không
+    const { data } = await supabase.from('profiles').update(patch).eq('id', id).select('id')
+    if (data && data.length) setMembers(m => m.map(x => x.id === id ? { ...x, ...patch } : x))
+    else alert('Chưa lưu được thay đổi. Vui lòng thử lại hoặc báo cho người quản trị kỹ thuật.')
   }
-
-  const setRole = async (id: string, role: string) => {
-    await supabase.from('profiles').update({ role }).eq('id', id)
-    setMembers(m => m.map(x => x.id === id ? { ...x, role } : x))
-  }
+  const toggleApprove = (id: string, current: boolean) => save(id, { is_approved: !current })
+  const setRole = (id: string, role: string) => save(id, { role })
 
   if (loading) return <div className="p-8 text-gray-400">Đang tải...</div>
 
