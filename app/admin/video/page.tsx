@@ -67,8 +67,8 @@ export default function AdminVideoPage() {
   }
 
   return (
-    <div className="max-w-3xl mx-auto px-6 py-10">
-      <div className="flex items-center justify-between mb-8">
+    <div className="max-w-3xl mx-auto md:px-6 md:py-10">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-8">
         <div>
           <h1 className="text-2xl font-semibold" style={{fontFamily:"'Playfair Display',serif"}}>
             🎬 Quản lý Video
@@ -98,7 +98,7 @@ export default function AdminVideoPage() {
                 placeholder="https://youtube.com/watch?v=..."
                 className="w-full px-3 py-2 border rounded-xl text-sm focus:outline-none focus:border-rose-300" />
             </div>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs text-gray-400 uppercase tracking-wide mb-1">Thể loại</label>
                 <select value={category} onChange={e => setCategory(e.target.value)}

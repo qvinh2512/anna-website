@@ -54,7 +54,7 @@ export default function AdminBaiVietPage() {
   return (
     <div>
       {/* Header */}
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
         <h1 className="text-2xl font-semibold" style={{fontFamily:"'Playfair Display',serif"}}>
           Bài viết
           <span className="ml-2 text-sm text-gray-400 font-normal">({posts.length} bài)</span>
@@ -66,7 +66,7 @@ export default function AdminBaiVietPage() {
       </div>
 
       {/* Filter tabs */}
-      <div className="flex gap-2 mb-4">
+      <div className="flex flex-wrap gap-2 mb-4">
         {([['all','Tất cả'],['published','Đã đăng'],['draft','Nháp']] as const).map(([key,label]) => (
           <button key={key} onClick={() => setFilter(key)}
             className={`px-4 py-1.5 rounded-full text-sm border transition-colors ${filter === key ? 'bg-rose-500 text-white border-rose-500' : 'bg-white text-gray-500 border-gray-200 hover:border-rose-300'}`}>
@@ -89,7 +89,30 @@ export default function AdminBaiVietPage() {
             </a>
           </div>
         ) : (
-          <table className="w-full">
+          <>
+          {/* Điện thoại: dạng thẻ */}
+          <div className="md:hidden divide-y">
+            {filtered.map(post => (
+              <div key={post.id} className="p-4">
+                <a href={`/admin/bai-viet/${post.id}`} className="block">
+                  <p className="font-medium text-gray-800 leading-snug">{post.title}</p>
+                  <div className="flex flex-wrap items-center gap-2 mt-1.5 text-xs text-gray-400">
+                    <span>{CATEGORIES[post.category_id] || 'Khác'}</span>
+                    <span>·</span>
+                    <span>{new Date(post.published_at || post.created_at).toLocaleDateString('vi-VN')}</span>
+                    <span className={`px-2 py-0.5 rounded-full font-medium ${post.status === 'published' ? 'bg-green-100 text-green-600' : 'bg-yellow-100 text-yellow-600'}`}>
+                      {post.status === 'published' ? 'Đã đăng' : 'Nháp'}
+                    </span>
+                  </div>
+                </a>
+                <div className="flex gap-2 mt-3">
+                  <a href={`/admin/bai-viet/${post.id}`} className="flex-1 text-center text-sm py-2 border rounded-xl text-gray-600 active:bg-gray-50">Sửa</a>
+                  <button onClick={() => deletePost(post.id)} className="flex-1 text-sm py-2 border border-red-200 rounded-xl text-red-500 active:bg-red-50">Xóa</button>
+                </div>
+              </div>
+            ))}
+          </div>
+          <table className="w-full hidden md:table">
             <thead>
               <tr className="border-b bg-gray-50 text-xs text-gray-400 uppercase tracking-wide">
                 <th className="text-left px-4 py-3">Tiêu đề</th>
@@ -145,6 +168,7 @@ export default function AdminBaiVietPage() {
               ))}
             </tbody>
           </table>
+          </>
         )}
       </div>
     </div>

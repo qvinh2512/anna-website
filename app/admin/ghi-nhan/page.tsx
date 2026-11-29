@@ -94,7 +94,7 @@ export default function AdminGhiNhan() {
 
   return (
     <div className="max-w-4xl">
-      <div className="flex items-center justify-between mb-2">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
         <h1 className="text-2xl" style={{ fontFamily: "'Playfair Display',serif" }}>🏆 Ghi nhận</h1>
         <div className="flex gap-2">
           <a href="/ghi-nhan" target="_blank" className="text-sm px-4 py-2 border rounded-xl text-gray-600 hover:bg-white">Xem trang ↗</a>
@@ -107,7 +107,7 @@ export default function AdminGhiNhan() {
 
       {/* FORM */}
       {editing !== null && (
-        <div className="bg-white rounded-2xl border shadow-sm p-6 mb-8 space-y-4">
+        <div className="bg-white rounded-2xl border shadow-sm p-4 sm:p-6 mb-8 space-y-4">
           <h2 className="font-semibold">{editing === -1 ? 'Thêm ghi nhận mới' : 'Sửa ghi nhận'}</h2>
           <div className="grid sm:grid-cols-3 gap-4">
             <div>
@@ -172,7 +172,7 @@ export default function AdminGhiNhan() {
           return (
             <div key={i}>
               {newYear && <p className="text-2xl text-gray-300 mt-6 mb-2" style={{ fontFamily: "'Playfair Display',serif" }}>{a.year}</p>}
-              <div className="flex items-center gap-4 bg-white rounded-xl border px-4 py-3">
+              <div className="flex flex-wrap sm:flex-nowrap items-center gap-3 sm:gap-4 bg-white rounded-xl border px-4 py-3">
                 {a.image
                   ? <img src={a.image} alt="" className="w-14 h-14 rounded-lg object-cover flex-shrink-0" />
                   : <div className="w-14 h-14 rounded-lg bg-gray-50 flex items-center justify-center text-xl flex-shrink-0">{t.icon}</div>}
@@ -184,7 +184,7 @@ export default function AdminGhiNhan() {
                   <p className="font-medium text-gray-900 truncate">{a.title}</p>
                   <p className="text-xs text-gray-400 truncate">{a.detail}</p>
                 </div>
-                <div className="flex items-center gap-1 flex-shrink-0">
+                <div className="flex items-center gap-1 flex-shrink-0 w-full sm:w-auto justify-end border-t sm:border-0 pt-2 sm:pt-0">
                   <button title="Lên" onClick={() => move(i, -1)} className="w-8 h-8 rounded-lg hover:bg-gray-100 text-gray-400">↑</button>
                   <button title="Xuống" onClick={() => move(i, 1)} className="w-8 h-8 rounded-lg hover:bg-gray-100 text-gray-400">↓</button>
                   <button onClick={() => openEdit(i)} className="px-3 py-1.5 text-xs border rounded-lg hover:bg-gray-50">Sửa</button>

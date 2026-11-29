@@ -41,8 +41,9 @@ export default function ThanhVienPage() {
       <h1 className="text-2xl font-semibold mb-6" style={{fontFamily:"'Playfair Display',serif"}}>
         Thành viên <span className="text-rose-400 text-lg">({members.length})</span>
       </h1>
-      <div className="bg-white rounded-2xl border overflow-hidden">
-        <table className="w-full text-sm">
+      <p className="md:hidden text-xs text-gray-400 mb-2">← Vuốt ngang bảng để xem thêm →</p>
+      <div className="bg-white rounded-2xl border overflow-x-auto">
+        <table className="w-full text-sm min-w-[640px]">
           <thead className="bg-gray-50 text-gray-500 text-xs uppercase">
             <tr>
               <th className="px-4 py-3 text-left">Tên</th>
