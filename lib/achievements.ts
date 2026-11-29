@@ -75,7 +75,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     image: '/ghi-nhan-sos-2024.jpg',
   },
   {
-    date: '05.2024', dateEn: 'May 2024', year: 2024, type: 'performance',
+    date: '23.05.2024', dateEn: 'May 2024', year: 2024, type: 'performance',
     title: 'Độc tấu violin tại Trung tâm Mục vụ TGP Sài Gòn',
     titleEn: 'Violin solo at the Pastoral Center, Archdiocese of Saigon',
     detail: 'Tiết mục độc tấu trong một buổi hội luận, có piano đệm',
