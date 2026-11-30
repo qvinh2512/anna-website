@@ -8,6 +8,10 @@ create table if not exists public.comments (
   content     text not null check (char_length(content) between 1 and 2000),
   created_at  timestamptz not null default now()
 );
+-- (Đã chạy 30/11/2026: bảng comments có sẵn từ trước với cột author_id, được đổi tên như sau)
+-- alter table public.comments rename column author_id to user_id;
+-- alter table public.comments add column if not exists author_name text;
+-- drop policy if exists comments_select/comments_insert/comments_delete on public.comments;
 create index if not exists comments_post_idx on public.comments(post_id, created_at);
 
 -- Tên người viết lấy từ hồ sơ (không cho tự đặt tên giả)
