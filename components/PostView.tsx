@@ -1,5 +1,6 @@
 'use client'
 import { useEffect, useState } from 'react'
+import Comments from './Comments'
 import LightboxGallery from './LightboxGallery'
 import { getLayout, visibleTags } from '@/lib/post-layout'
 import { img } from '@/lib/img'
@@ -183,6 +184,8 @@ export default function PostView({ post, prev, next, backHref, backLabel }: { po
           </div>
         </div>
       </div>
+
+      <Comments postId={post.id} />
 
       {/* Bài trước / bài sau */}
       {(prev || next) && (

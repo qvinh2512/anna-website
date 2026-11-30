@@ -9,6 +9,7 @@ const ITEMS: [string, string, string][] = [
   ['✏️', 'Viết bài mới', '/admin/bai-viet/moi'],
   ['🎻', 'Masterclass',  '/admin/masterclass'],
   ['🏆', 'Ghi nhận',     '/admin/ghi-nhan'],
+  ['💬', 'Bình luận',    '/admin/binh-luan'],
   ['🎬', 'Video',        '/admin/video'],
   ['⭐', 'Giới thiệu',   '/admin/gioi-thieu'],
   ['👤', 'Thành viên',   '/admin/thanh-vien'],
