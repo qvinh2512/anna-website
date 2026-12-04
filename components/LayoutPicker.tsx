@@ -1,5 +1,5 @@
 'use client'
-import { LAYOUTS, type PostLayout } from '@/lib/post-layout'
+import { LAYOUTS, type PhotoStyle, type PostLayout } from '@/lib/post-layout'
 
 // Hình minh họa nhỏ cho từng bố cục
 function Thumb({ k }: { k: PostLayout }) {
@@ -61,6 +61,31 @@ export default function LayoutPicker({ value, onChange }: { value: PostLayout; o
         ))}
       </div>
       <p className="text-xs text-gray-400 mt-2">Ảnh bìa là ảnh đầu tiên trong mục &quot;Ảnh bìa&quot; bên dưới. Các ảnh còn lại thành album cuối bài.</p>
+    </div>
+  )
+}
+
+// Chọn cách hiển thị phần ảnh của bài: lưới ảnh hoặc album lật trang
+export function PhotoStylePicker({ value, onChange, count }: { value: PhotoStyle; onChange: (v: PhotoStyle) => void; count: number }) {
+  const opts: { key: PhotoStyle; icon: string; name: string; desc: string }[] = [
+    { key: 'grid', icon: '🔲', name: 'Lưới ảnh', desc: 'Ảnh xếp thành lưới, bấm để phóng to' },
+    { key: 'book', icon: '📖', name: 'Album lật trang', desc: 'Ảnh đóng thành cuốn sách, lật từng trang' },
+  ]
+  return (
+    <div>
+      <label className="block text-xs text-gray-400 uppercase tracking-wide mb-2">📷 Cách hiển thị ảnh trong bài</label>
+      <div className="grid grid-cols-2 gap-2">
+        {opts.map(o => (
+          <button key={o.key} type="button" onClick={() => onChange(o.key)}
+            className={`text-left p-3 rounded-xl border-2 transition-all ${value === o.key ? 'border-rose-400 bg-rose-50 shadow-sm' : 'border-gray-100 hover:border-gray-300 bg-white'}`}>
+            <p className={`text-sm font-medium ${value === o.key ? 'text-rose-600' : 'text-gray-700'}`}>{o.icon} {o.name}</p>
+            <p className="text-[11px] text-gray-400 leading-snug">{o.desc}</p>
+          </button>
+        ))}
+      </div>
+      {value === 'book' && count < 3 && (
+        <p className="mt-2 text-xs text-amber-600">Bài mới có {count} ảnh — album lật trang đẹp nhất khi có từ 3 ảnh trở lên.</p>
+      )}
     </div>
   )
 }

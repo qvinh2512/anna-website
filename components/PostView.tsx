@@ -2,7 +2,8 @@
 import { useEffect, useState } from 'react'
 import Comments from './Comments'
 import LightboxGallery from './LightboxGallery'
-import { getLayout, visibleTags } from '@/lib/post-layout'
+import PostAlbum from './PostAlbum'
+import { getLayout, getPhotoStyle, visibleTags } from '@/lib/post-layout'
 import { img } from '@/lib/img'
 
 function getYouTubeId(url: string) {
@@ -36,10 +37,15 @@ export default function PostView({ post, prev, next, backHref, backLabel }: { po
   const images: string[] = post.images || []
   const cover = layout !== 'minimal' && layout !== 'gallery' ? images[0] : undefined
   const albumImages = cover ? images.slice(1) : images
+  // Album lật trang: lấy toàn bộ ảnh của bài (kể cả ảnh bìa) làm các trang sách
+  const asBook = getPhotoStyle(post.tags) === 'book' && images.length > 0
   const ytId = post.youtube_url ? getYouTubeId(post.youtube_url) : null
   const dateText = post.published_at
     ? new Date(post.published_at).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' })
     : ''
+  const photos = asBook
+    ? <PostAlbum images={images} title={post.title} date={dateText} />
+    : <LightboxGallery images={albumImages} />
   const plain = (post.content || '').replace(/<[^>]+>/g, ' ')
   const minutes = Math.max(1, Math.round(plain.trim().split(/\s+/).filter(Boolean).length / 200))
   const category = CAT_NAME[post.category_id] || backLabel
@@ -132,9 +138,9 @@ export default function PostView({ post, prev, next, backHref, backLabel }: { po
       {header}
 
       {/* Album ảnh — đưa lên trước nội dung */}
-      {layout === 'gallery' && albumImages.length > 0 && (
+      {layout === 'gallery' && (asBook || albumImages.length > 0) && (
         <section className="max-w-5xl mx-auto px-4 sm:px-6 pb-10">
-          <LightboxGallery images={albumImages} />
+          {photos}
         </section>
       )}
 
@@ -153,14 +159,14 @@ export default function PostView({ post, prev, next, backHref, backLabel }: { po
         )}
       </article>
 
-      {layout !== 'gallery' && albumImages.length > 0 && (
+      {layout !== 'gallery' && (asBook || albumImages.length > 0) && (
         <section className="max-w-4xl mx-auto px-4 sm:px-6 pb-6">
           <div className="flex items-center gap-4 mb-5">
             <span className="h-px flex-1 bg-gray-200" />
-            <h2 className="text-sm uppercase tracking-[0.2em] text-gray-400">Hình ảnh</h2>
+            <h2 className="text-sm uppercase tracking-[0.2em] text-gray-400">{asBook ? 'Album ảnh' : 'Hình ảnh'}</h2>
             <span className="h-px flex-1 bg-gray-200" />
           </div>
-          <LightboxGallery images={albumImages} />
+          {photos}
         </section>
       )}
 

@@ -2,8 +2,8 @@
 import { useState } from 'react'
 import { createClient } from '../../../lib/supabase/client'
 import dynamic from 'next/dynamic'
-import LayoutPicker from '@/components/LayoutPicker'
-import { getLayout, visibleTags, withLayout, type PostLayout } from '@/lib/post-layout'
+import LayoutPicker, { PhotoStylePicker } from '@/components/LayoutPicker'
+import { getLayout, getPhotoStyle, visibleTags, withLayout, type PhotoStyle, type PostLayout } from '@/lib/post-layout'
 import { refreshSite } from '@/lib/refresh-site'
 
 const RichEditor = dynamic(() => import('../../../../components/RichEditor'), { ssr: false })
@@ -26,6 +26,7 @@ export default function NewPostPage() {
   const [catId, setCatId]     = useState(1)
   const [tags, setTags]       = useState('')
   const [layout, setLayout] = useState<PostLayout>('classic')
+  const [photoStyle, setPhotoStyle] = useState<PhotoStyle>('grid')
   // Ngày diễn ra sự kiện — mặc định hôm nay (giờ Việt Nam), có thể chọn ngày cũ
   const [eventDate, setEventDate] = useState(() => new Date(Date.now() + 7 * 3600 * 1000).toISOString().slice(0, 10))
   const [saving, setSaving]   = useState(false)
@@ -72,7 +73,7 @@ export default function NewPostPage() {
       content:      content || null,
       youtube_url:  youtube.trim() || null,
       images:       images.length > 0 ? images : null,
-      tags:         withLayout(tags.split(',').map(t=>t.trim()).filter(Boolean), layout),
+      tags:         withLayout(tags.split(',').map(t=>t.trim()).filter(Boolean), layout, photoStyle),
       status,
       published_at: new Date(`${eventDate}T12:00:00+07:00`).toISOString(),
     })
@@ -125,6 +126,7 @@ export default function NewPostPage() {
 
         {/* Bố cục */}
         <LayoutPicker value={layout} onChange={setLayout} />
+        <PhotoStylePicker value={photoStyle} onChange={setPhotoStyle} count={images.length} />
 
         {/* Ngày diễn ra */}
         <div>

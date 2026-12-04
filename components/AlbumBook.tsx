@@ -25,6 +25,17 @@ function PageContent({ page, lang, number }: { page?: ViolinAlbumPage; lang: 'vi
   const detail = en ? page.detailEn || page.detail : page.detail
   const alt = en ? page.altEn || page.titleEn || page.title : page.alt || page.title
 
+  // Trang chỉ có ảnh (album trong bài viết): ảnh đặt giữa trang giấy, giữ nguyên tỉ lệ
+  if (page.image && !title && !detail) {
+    return (
+      <div className={`relative flex items-center justify-center ${paper}`}>
+        <img src={page.image} alt={alt || ''} draggable={false} loading="lazy"
+          className="max-h-full max-w-full select-none rounded-sm bg-white object-contain p-1.5 shadow-[0_3px_12px_rgba(80,50,20,.22)]" />
+        <span className="absolute bottom-2 left-1/2 -translate-x-1/2 text-[10px] text-gray-400">{number}</span>
+      </div>
+    )
+  }
+
   return (
     <div className={`relative ${paper}`}>
       {page.kind === 'story' && page.image ? (
@@ -54,8 +65,8 @@ function PageContent({ page, lang, number }: { page?: ViolinAlbumPage; lang: 'vi
 }
 
 // apiRef: nơi trang cha nhận các lệnh lật (next/prev) — dùng prop thay vì ref vì sách được tải động
-export default function AlbumBook({ pages, lang, title, coverImage, onFlip, apiRef }: {
-  pages: ViolinAlbumPage[]; lang: 'vi' | 'en'; title: string; coverImage?: string
+export default function AlbumBook({ pages, lang, title, subtitle = 'Anna Duyên An', coverImage, onFlip, apiRef }: {
+  pages: ViolinAlbumPage[]; lang: 'vi' | 'en'; title: string; subtitle?: string; coverImage?: string
   onFlip?: (index: number, total: number) => void
   apiRef?: MutableRefObject<AlbumBookHandle | null>
 }) {
@@ -106,7 +117,7 @@ export default function AlbumBook({ pages, lang, title, coverImage, onFlip, apiR
           <div className="relative flex h-full flex-col justify-end p-8 pl-10">
             <span className="mb-3 text-4xl">🎻</span>
             <p className="text-3xl leading-tight" style={{ fontFamily: "'Playfair Display',serif" }}>{title}</p>
-            <p className="mt-3 text-xs uppercase tracking-[0.2em] opacity-70">Anna Duyên An</p>
+            <p className="mt-3 text-xs uppercase tracking-[0.2em] opacity-70">{subtitle}</p>
           </div>
         </div>
       </Sheet>

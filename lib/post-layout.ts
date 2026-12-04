@@ -18,10 +18,18 @@ export function getLayout(tags?: string[] | null): PostLayout {
   return v && LAYOUTS.some(l => l.key === v) ? v : 'classic'
 }
 
-export function visibleTags(tags?: string[] | null): string[] {
-  return (tags || []).filter(t => !t.startsWith(PREFIX))
+// Kiểu hiển thị phần ảnh của bài: lưới ảnh hoặc album lật trang — lưu trong tags dạng "photos:book"
+export type PhotoStyle = 'grid' | 'book'
+const PHOTO_PREFIX = 'photos:'
+
+export function getPhotoStyle(tags?: string[] | null): PhotoStyle {
+  return (tags || []).includes(PHOTO_PREFIX + 'book') ? 'book' : 'grid'
 }
 
-export function withLayout(tags: string[], layout: PostLayout): string[] {
-  return [...visibleTags(tags), PREFIX + layout]
+export function visibleTags(tags?: string[] | null): string[] {
+  return (tags || []).filter(t => !t.startsWith(PREFIX) && !t.startsWith(PHOTO_PREFIX))
+}
+
+export function withLayout(tags: string[], layout: PostLayout, photos: PhotoStyle = 'grid'): string[] {
+  return [...visibleTags(tags), PREFIX + layout, ...(photos === 'book' ? [PHOTO_PREFIX + 'book'] : [])]
 }
