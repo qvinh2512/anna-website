@@ -1,83 +1,20 @@
 'use client'
 
 import { useEffect, useRef, useState, type TouchEvent } from 'react'
+import { DEFAULT_VIOLIN_ALBUM, type ViolinAlbumContent } from '@/lib/violin-album'
 
-type AlbumPage = {
-  year?: string
-  title: string
-  detail: string
-  image?: string
-  alt?: string
-}
-
-const PAGES: Record<'vi' | 'en', AlbumPage[]> = {
-  vi: [
-    {
-      title: 'Những năm đầu cùng violin',
-      detail: 'Từ lần đầu tham gia Slide on Strings đến những sân khấu đầu tiên cùng dàn nhạc.',
-    },
-    {
-      year: '2023',
-      title: 'Mùa hè đầu tiên',
-      detail: 'Lần đầu tham gia trại hè Slide on Strings. Anna biểu diễn tác phẩm “Danse de l’ours”.',
-      image: '/ghi-nhan-sos-2023.jpg',
-      alt: 'Anna cùng các bạn trong buổi biểu diễn trại hè Slide on Strings 2023',
-    },
-    {
-      year: '2024',
-      title: 'Trở lại Đà Lạt',
-      detail: 'Mùa hè thứ hai học tập và biểu diễn cùng dàn nhạc trại hè tại Nhà hát Đà Lạt.',
-      image: '/ghi-nhan-sos-2024.jpg',
-      alt: 'Dàn nhạc biểu diễn tại Nhà hát Đà Lạt',
-    },
-    {
-      year: '2025',
-      title: 'Mùa hè thứ ba',
-      detail: 'Được chọn qua vòng xét tuyển bằng video, Anna tiếp tục học tập và sinh hoạt cùng những người bạn yêu nhạc cụ dây.',
-      image: '/ghi-nhan-sos-2025.jpg',
-      alt: 'Anna tại trại hè Slide on Strings 2025',
-    },
-  ],
-  en: [
-    {
-      title: 'The early years with violin',
-      detail: 'From the first Slide on Strings summer camp to the first orchestral stages.',
-    },
-    {
-      year: '2023',
-      title: 'The first summer',
-      detail: 'Anna joined Slide on Strings summer camp for the first time and performed “Danse de l’ours”.',
-      image: '/ghi-nhan-sos-2023.jpg',
-      alt: 'Anna and fellow musicians at the 2023 Slide on Strings summer camp',
-    },
-    {
-      year: '2024',
-      title: 'Back to Da Lat',
-      detail: 'Her second summer learning and performing with the camp orchestra at Da Lat Opera House.',
-      image: '/ghi-nhan-sos-2024.jpg',
-      alt: 'The orchestra performing at Da Lat Opera House',
-    },
-    {
-      year: '2025',
-      title: 'A third summer',
-      detail: 'Selected through a video audition, Anna returned to learn and spend time with fellow string players.',
-      image: '/ghi-nhan-sos-2025.jpg',
-      alt: 'Anna at the 2025 Slide on Strings summer camp',
-    },
-  ],
-}
-
-export default function ViolinAlbum({ lang }: { lang: 'vi' | 'en' }) {
+export default function ViolinAlbum({ lang, album = DEFAULT_VIOLIN_ALBUM }: { lang: 'vi' | 'en'; album?: ViolinAlbumContent }) {
   const [isMobile, setIsMobile] = useState(false)
   const [isOpen, setIsOpen] = useState(false)
   const [pageIndex, setPageIndex] = useState(0)
   const touchStartX = useRef<number | null>(null)
-  const pages = PAGES[lang]
+  const pages = album.pages
   const pagesPerView = isMobile ? 1 : 2
   const firstPage = Math.floor(pageIndex / pagesPerView) * pagesPerView
   const shownPages = pages.slice(firstPage, firstPage + pagesPerView)
   const canGoBack = firstPage > 0
   const canGoForward = firstPage + pagesPerView < pages.length
+  const albumTitle = lang === 'en' ? album.titleEn || album.title : album.title
 
   useEffect(() => {
     const media = window.matchMedia('(max-width: 767px)')
@@ -105,12 +42,12 @@ export default function ViolinAlbum({ lang }: { lang: 'vi' | 'en' }) {
     : { kicker: 'Album nhỏ', hint: 'Vuốt để lật trang', open: 'Mở album', close: 'Đóng album', previous: 'Trang trước', next: 'Trang sau', page: 'Trang' }
 
   return (
-    <section className="mb-16" aria-label={lang === 'en' ? 'The early years with violin album' : 'Album Những năm đầu cùng violin'}>
+    <section className="mb-16" aria-label={lang === 'en' ? `${albumTitle} album` : `Album ${albumTitle}`}>
       <div className="flex flex-wrap items-end justify-between gap-3 mb-5">
         <div>
           <p className="text-rose-600 text-xs tracking-[0.2em] uppercase mb-2">{labels.kicker}</p>
           <h2 className="text-2xl lg:text-3xl text-gray-900" style={{ fontFamily: "'Playfair Display',serif" }}>
-            {pages[0].title}
+            {albumTitle}
           </h2>
         </div>
         <div className="flex items-center gap-3">
@@ -138,29 +75,41 @@ export default function ViolinAlbum({ lang }: { lang: 'vi' | 'en' }) {
           >
             {shownPages.map((page, index) => (
               <article
-                key={firstPage + index}
+                key={page.id}
                 className={`min-h-[390px] p-5 sm:p-7 md:min-h-[470px] ${index === 0 && !isMobile ? 'md:border-r md:border-[#e9dfd0]' : ''}`}
                 aria-label={`${labels.page} ${firstPage + index + 1} of ${pages.length}`}
               >
-                {page.image ? (
+                {page.kind === 'story' && page.image ? (
                   <>
                     <div className="h-56 overflow-hidden rounded-lg bg-[#e8dfd3] sm:h-64 md:h-72">
-                      <img src={page.image} alt={page.alt || ''} className="h-full w-full object-cover" />
+                      <img
+                        src={page.image}
+                        alt={lang === 'en' ? page.altEn || page.titleEn || page.title : page.alt || page.title}
+                        className="h-full w-full object-cover"
+                      />
                     </div>
                     <div className="mt-5">
-                      <p className="text-xs tracking-[0.18em] text-rose-700">{page.year}</p>
-                      <h3 className="mt-1 text-xl text-gray-900" style={{ fontFamily: "'Playfair Display',serif" }}>{page.title}</h3>
-                      <p className="mt-2 text-sm leading-relaxed text-gray-600">{page.detail}</p>
+                      {page.year && <p className="text-xs tracking-[0.18em] text-rose-700">{page.year}</p>}
+                      <h3 className="mt-1 text-xl text-gray-900" style={{ fontFamily: "'Playfair Display',serif" }}>
+                        {lang === 'en' ? page.titleEn || page.title : page.title}
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-gray-600">
+                        {lang === 'en' ? page.detailEn || page.detail : page.detail}
+                      </p>
                     </div>
                   </>
                 ) : (
                   <div className="flex min-h-[350px] flex-col justify-center rounded-lg border border-[#e9dfd0] px-6 py-10 text-center md:min-h-[420px]">
-                    <span className="mb-5 text-4xl" aria-hidden="true">🎻</span>
-                    <p className="text-xs tracking-[0.2em] text-rose-700">2023 — 2025</p>
+                    {page.image
+                      ? <img src={page.image} alt={lang === 'en' ? page.altEn || page.titleEn || page.title : page.alt || page.title} className="mb-5 max-h-48 w-full rounded-lg object-cover" />
+                      : <span className="mb-5 text-4xl" aria-hidden="true">🎻</span>}
+                    {page.year && <p className="text-xs tracking-[0.2em] text-rose-700">{page.year}</p>}
                     <h3 className="mt-3 text-3xl leading-tight text-gray-900 sm:text-4xl" style={{ fontFamily: "'Playfair Display',serif" }}>
-                      {lang === 'en' ? 'The first steps' : 'Những bước đầu tiên'}
+                      {lang === 'en' ? page.titleEn || page.title : page.title}
                     </h3>
-                    <p className="mx-auto mt-4 max-w-xs text-sm leading-relaxed text-gray-600">{page.detail}</p>
+                    <p className="mx-auto mt-4 max-w-xs text-sm leading-relaxed text-gray-600">
+                      {lang === 'en' ? page.detailEn || page.detail : page.detail}
+                    </p>
                   </div>
                 )}
               </article>
@@ -194,4 +143,4 @@ export default function ViolinAlbum({ lang }: { lang: 'vi' | 'en' }) {
       )}
     </section>
   )
-}
+                    }
