@@ -2,6 +2,7 @@ import { createPublicClient as createClient } from '@/app/lib/supabase/public'
 import { ACHIEVEMENTS as DEFAULT_ACHIEVEMENTS, TYPE_LABEL, type Achievement } from '@/lib/achievements'
 import { mcDate, sortMasterclasses } from '@/components/MasterclassCard'
 import ViolinAlbum from '@/components/ViolinAlbum'
+import { DEFAULT_VIOLIN_ALBUM, parseViolinAlbum } from '@/lib/violin-album'
 
 const TX = {
   vi: {
@@ -22,9 +23,10 @@ export default async function Milestones({ lang = 'vi' }: { lang?: 'vi' | 'en' }
   const en = lang === 'en'
   const X = TX[lang]
   const supabase = createClient()
-  const [{ data: mcRows }, { data: achRow }] = await Promise.all([
+  const [{ data: mcRows }, { data: achRow }, { data: albumRow }] = await Promise.all([
     supabase.from('masterclasses').select('id,date,professor,event,event_date'),
     supabase.from('site_settings').select('value').eq('key', 'achievements_json').maybeSingle(),
+    supabase.from('site_settings').select('value').eq('key', 'violin_album_json').maybeSingle(),
   ])
   // Danh sách Ghi nhận: lấy từ Admin → Ghi nhận; nếu chưa có thì dùng danh sách mặc định
   let ACHIEVEMENTS: Achievement[] = DEFAULT_ACHIEVEMENTS
@@ -33,6 +35,7 @@ export default async function Milestones({ lang = 'vi' }: { lang?: 'vi' | 'en' }
     if (Array.isArray(parsed) && parsed.length) ACHIEVEMENTS = parsed
   } catch {}
   const masterclasses = sortMasterclasses(mcRows || [])
+  const album = albumRow?.value ? parseViolinAlbum(albumRow.value) || DEFAULT_VIOLIN_ALBUM : DEFAULT_VIOLIN_ALBUM
 
   const awards = ACHIEVEMENTS.filter(a => a.type === 'award').length
   const years = Array.from(new Set(ACHIEVEMENTS.map(a => a.year))).sort((a, b) => b - a)
@@ -65,7 +68,7 @@ export default async function Milestones({ lang = 'vi' }: { lang?: 'vi' | 'en' }
       </section>
 
       <section className="max-w-5xl mx-auto px-6 pt-12">
-        <ViolinAlbum lang={lang} />
+        <ViolinAlbum lang={lang} album={album} />
       </section>
 
       {/* Dòng thời gian */}
@@ -129,4 +132,4 @@ export default async function Milestones({ lang = 'vi' }: { lang?: 'vi' | 'en' }
       </section>
     </div>
   )
-}
+          }
