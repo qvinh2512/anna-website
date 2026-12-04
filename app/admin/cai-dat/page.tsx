@@ -171,7 +171,7 @@ export default function CaiDatPage() {
                     <label className="block text-xs text-gray-400 uppercase tracking-wide mb-1">
                       {field.label}
                     </label>
-                    {field.key.endsWith('_body') || field.key === 'bio' ? (
+                    {field.key.endsWith('_body') || field.key === 'bio' || field.key === 'bio_en' ? (
                       <textarea rows={3}
                         value={settings[field.key] || ''}
                         onChange={e => setSettings(prev => ({ ...prev, [field.key]: e.target.value }))}

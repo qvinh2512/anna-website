@@ -3,6 +3,14 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
+// Tiểu sử: nếu admin đã gõ Enter thì xuống hàng đúng chỗ đó;
+// nếu chưa, tự xuống hàng trước chữ "và" / "and" cuối cùng (vd: "…nghệ thuật / và sự trưởng thành của Anna")
+function splitBio(text: string): string[] {
+  if (text.includes('\n')) return text.split('\n').map(t => t.trim()).filter(Boolean)
+  const m = text.match(/^(.*)\s(và|and)\s(.+)$/)
+  return m ? [m[1].replace(/,\s*$/, ''), `${m[2]} ${m[3]}`] : [text]
+}
+
 export default function FooterClient({ settings }: { settings: Record<string, string> }) {
   const pathname = usePathname() || '/';
   const en = pathname === '/en' || pathname.startsWith('/en/');
@@ -26,7 +34,9 @@ export default function FooterClient({ settings }: { settings: Record<string, st
             </div>
             
             <p className="text-lg text-gray-600 dark:text-gray-400 max-w-md leading-relaxed">
-              {en ? (settings.bio_en || "A journey through music, art and growing up.") : (settings.bio || "Hành trình âm nhạc, nghệ thuật và sự trưởng thành của một cô bé tài năng.")}
+              {splitBio(en ? (settings.bio_en || "A journey through music, art and growing up.") : (settings.bio || "Hành trình âm nhạc, nghệ thuật và sự trưởng thành của Anna")).map((line, i) => (
+                <span key={i} className="block">{line}</span>
+              ))}
             </p>
             
             <div className="mt-6 text-xs uppercase tracking-widest text-gray-500">
