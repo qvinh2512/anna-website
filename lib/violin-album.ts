@@ -20,8 +20,8 @@ export type ViolinAlbumContent = {
 }
 
 export const DEFAULT_VIOLIN_ALBUM: ViolinAlbumContent = {
-  title: 'Những năm đầu cùng violin',
-  titleEn: 'The early years with violin',
+  title: 'Hành trình của Anna',
+  titleEn: "Anna's Journey",
   pages: [
     {
       id: 'intro',

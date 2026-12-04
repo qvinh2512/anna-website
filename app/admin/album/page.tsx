@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type ChangeEvent } from 'react'
 import { createClient } from '../../lib/supabase/client'
+import ViolinAlbum from '@/components/ViolinAlbum'
 import {
   DEFAULT_VIOLIN_ALBUM,
   parseViolinAlbum,
@@ -248,7 +249,7 @@ export default function AdminAlbumPage() {
   if (loadError) {
     return (
       <div className="max-w-3xl rounded-2xl border border-red-100 bg-white p-6">
-        <h1 className="mb-2 text-2xl font-semibold">Album violin</h1>
+        <h1 className="mb-2 text-2xl font-semibold">Album hành trình</h1>
         <p role="alert" className="text-sm text-red-600">{loadError}</p>
       </div>
     )
@@ -258,8 +259,8 @@ export default function AdminAlbumPage() {
     <div className="max-w-4xl">
       <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold" style={{ fontFamily: "'Playfair Display',serif" }}>📖 Album violin</h1>
-          <p className="mt-1 text-sm text-gray-400">Chỉnh nội dung, ảnh và thứ tự trang album.</p>
+          <h1 className="text-2xl font-semibold" style={{ fontFamily: "'Playfair Display',serif" }}>📖 Album “Hành trình của Anna”</h1>
+          <p className="mt-1 text-sm text-gray-400">Thêm, sửa, xoá, đổi thứ tự trang — xem trước ngay bên dưới.</p>
         </div>
         <div className="flex gap-2">
           <a href="/ghi-nhan" target="_blank" rel="noreferrer" className="rounded-xl border px-4 py-2 text-sm text-gray-600 hover:bg-white">
@@ -401,6 +402,11 @@ export default function AdminAlbumPage() {
           </article>
         ))}
       </div>
+
+      <section className="mt-10 rounded-2xl border bg-[#fffbf5] p-4 sm:p-6">
+        <p className="mb-4 text-xs uppercase tracking-wide text-gray-400">👀 Xem trước (bản nháp, chưa lưu)</p>
+        <ViolinAlbum lang="vi" album={content} />
+      </section>
     </div>
   )
 }

@@ -1,6 +1,7 @@
 'use client'
 import { useState } from 'react'
 import { createClient } from '../lib/supabase/client'
+import PasswordInput from '@/components/PasswordInput'
 
 export default function DangNhapPage() {
   const supabase = createClient()
@@ -34,7 +35,7 @@ export default function DangNhapPage() {
           </div>
           <div>
             <label className="block text-xs text-gray-500 mb-1">Mật khẩu</label>
-            <input type="password" placeholder="••••••••" required
+            <PasswordInput placeholder="••••••••" required autoComplete="current-password"
               className="w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:border-rose-300"
               onChange={e=>setPassword(e.target.value)} />
           </div>

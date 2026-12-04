@@ -1,6 +1,7 @@
 'use client'
 import { useState } from 'react'
 import { createClient } from '../lib/supabase/client'
+import PasswordInput from '@/components/PasswordInput'
 
 export default function DangKyPage() {
   const supabase = createClient()
@@ -67,7 +68,7 @@ export default function DangKyPage() {
           </div>
           <div>
             <label className="block text-xs text-gray-500 mb-1">Mật khẩu</label>
-            <input type="password" placeholder="Ít nhất 6 ký tự" required
+            <PasswordInput placeholder="Ít nhất 6 ký tự" required autoComplete="new-password"
               className="w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:border-rose-300"
               onChange={e=>setForm(f=>({...f,password:e.target.value}))} />
           </div>
