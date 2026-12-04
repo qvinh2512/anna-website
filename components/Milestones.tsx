@@ -1,6 +1,7 @@
 import { createPublicClient as createClient } from '@/app/lib/supabase/public'
 import { ACHIEVEMENTS as DEFAULT_ACHIEVEMENTS, TYPE_LABEL, type Achievement } from '@/lib/achievements'
 import { mcDate, sortMasterclasses } from '@/components/MasterclassCard'
+import ViolinAlbum from '@/components/ViolinAlbum'
 
 const TX = {
   vi: {
@@ -61,6 +62,10 @@ export default async function Milestones({ lang = 'vi' }: { lang?: 'vi' | 'en' }
             ))}
           </div>
         </div>
+      </section>
+
+      <section className="max-w-5xl mx-auto px-6 pt-12">
+        <ViolinAlbum lang={lang} />
       </section>
 
       {/* Dòng thời gian */}
