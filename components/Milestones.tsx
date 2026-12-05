@@ -2,7 +2,7 @@ import { createPublicClient as createClient } from '@/app/lib/supabase/public'
 import { ACHIEVEMENTS as DEFAULT_ACHIEVEMENTS, TYPE_LABEL, type Achievement } from '@/lib/achievements'
 import { mcDate, sortMasterclasses } from '@/components/MasterclassCard'
 import ViolinAlbum from '@/components/ViolinAlbum'
-import { DEFAULT_VIOLIN_ALBUM, parseViolinAlbum } from '@/lib/violin-album'
+import { resolveViolinAlbum } from '@/lib/violin-album'
 
 const TX = {
   vi: {
@@ -35,7 +35,7 @@ export default async function Milestones({ lang = 'vi' }: { lang?: 'vi' | 'en' }
     if (Array.isArray(parsed) && parsed.length) ACHIEVEMENTS = parsed
   } catch {}
   const masterclasses = sortMasterclasses(mcRows || [])
-  const album = albumRow?.value ? parseViolinAlbum(albumRow.value) || DEFAULT_VIOLIN_ALBUM : DEFAULT_VIOLIN_ALBUM
+  const album = resolveViolinAlbum(albumRow?.value)
 
   const awards = ACHIEVEMENTS.filter(a => a.type === 'award').length
   const years = Array.from(new Set(ACHIEVEMENTS.map(a => a.year))).sort((a, b) => b - a)

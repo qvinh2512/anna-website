@@ -6,6 +6,7 @@ import ViolinAlbum from '@/components/ViolinAlbum'
 import {
   DEFAULT_VIOLIN_ALBUM,
   parseViolinAlbum,
+  resolveViolinAlbum,
   type ViolinAlbumContent,
   type ViolinAlbumPage,
 } from '@/lib/violin-album'
@@ -66,7 +67,8 @@ export default function AdminAlbumPage() {
             setLoadError('Dữ liệu album đang lưu không hợp lệ. Không thể chỉnh sửa an toàn.')
             return
           }
-          setContent(parsed)
+          // Bản lưu cũ hơn album mới trong code → mở album mới (nhấn “Lưu album” để ghi lại)
+          setContent(resolveViolinAlbum(data.value))
         }
       } catch (loadError) {
         if (active) setLoadError(`Không tải được album: ${errorMessage(loadError)}`)

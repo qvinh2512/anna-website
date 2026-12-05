@@ -41,7 +41,8 @@ function PageContent({ page, lang, number }: { page?: ViolinAlbumPage; lang: 'vi
       {page.kind === 'story' && page.image ? (
         <div className="flex h-full flex-col">
           <div className="min-h-0 flex-1 overflow-hidden rounded-md bg-[#e8dfd3] shadow-[0_2px_10px_rgba(80,50,20,.15)]">
-            <img src={page.image} alt={alt} draggable={false} className="h-full w-full select-none object-cover" />
+            <img src={page.image} alt={alt} draggable={false}
+              className={`h-full w-full select-none ${page.fit === 'contain' ? 'bg-white object-contain p-1' : 'object-cover'}`} />
           </div>
           <div className="pb-3 pt-4">
             {page.year && <p className="text-[11px] tracking-[0.18em] text-rose-700">{page.year}</p>}
@@ -52,7 +53,7 @@ function PageContent({ page, lang, number }: { page?: ViolinAlbumPage; lang: 'vi
       ) : (
         <div className="flex h-full flex-col items-center justify-center rounded-md border border-[#e3d6c2] px-5 text-center">
           {page.image
-            ? <img src={page.image} alt={alt} draggable={false} className="mb-5 max-h-44 w-full select-none rounded-md object-cover" />
+            ? <img src={page.image} alt={alt} draggable={false} className="mb-5 max-h-44 w-full select-none rounded-md object-cover" style={{ objectPosition: "50% 30%" }} />
             : <span className="mb-5 text-4xl" aria-hidden="true">🎻</span>}
           {page.year && <p className="text-[11px] tracking-[0.2em] text-rose-700">{page.year}</p>}
           <h3 className="mt-3 text-2xl leading-tight text-gray-900 sm:text-3xl" style={{ fontFamily: "'Playfair Display',serif" }}>{title}</h3>
