@@ -10,6 +10,7 @@ const ITEMS: [string, string, string][] = [
   ['🎻', 'Masterclass',  '/admin/masterclass'],
   ['🏆', 'Ghi nhận',     '/admin/ghi-nhan'],
   ['📖', 'Album hành trình', '/admin/album'],
+  ['♫', 'Sách Nhạc viện', '/hanh-trinh-70-nam-nhac-vien-tphcm.html?chinh-sua=1'],
   ['💬', 'Bình luận',    '/admin/binh-luan'],
   ['🎬', 'Video',        '/admin/video'],
   ['⭐', 'Giới thiệu',   '/admin/gioi-thieu'],
