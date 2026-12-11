@@ -257,6 +257,44 @@ dt{font-family:Georgia,serif;font-size:1.25rem;color:#815a34;padding-right:17px;
 @keyframes mobile-back{from{opacity:.5;transform:translateX(-12px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.js .leaf.forward,.js .leaf.back{animation:none!important}}
 @media print{.controls,.top{display:none!important}.shell{padding:0}}
+
+#fit-mode[hidden]{display:none}
+.js .bound-book{max-width:min(1020px,calc((100dvh - 155px) * 1.324324))!important;width:100%!important}
+.js .bound-book .leaf.--left{cursor:w-resize}
+.js .bound-book .leaf.--right{cursor:e-resize}
+.bound-book a,.bound-book button{cursor:pointer}
+.reading-frame{width:100%;display:flex;justify-content:center;flex:0 0 auto}
+.bound-book .reading-frame{height:100%;overflow:hidden;align-items:flex-start}
+.reading-sheet{display:flex;flex-direction:column;flex:none;min-width:0;overflow-wrap:anywhere}
+.bound-book .reading-sheet{min-height:740px;padding:28px 37px 24px}
+.bound-book .reading-sheet h1{font-size:59px}
+.bound-book .reading-sheet h2{font-size:39px}
+.bound-book .reading-sheet .kicker{margin-bottom:11px}
+.bound-book .reading-sheet .folio{position:static;text-align:right;margin-top:12px}
+.bound-book .reading-sheet img{user-select:none;-webkit-user-drag:none}
+@media(min-width:781px){
+  .shell{padding-top:13px;padding-bottom:10px}
+  .book{margin-block:10px 8px}
+  .turn-hint{margin:5px 0 8px}
+}
+@media(max-width:780px){
+  .js .mobile-fit .leaf{padding:0;background:none}
+  .mobile-fit .reading-frame{padding:0}
+  .mobile-fit .reading-sheet{padding:18px 20px 17px;background:#f5ead5;color:#242d31}
+  .mobile-fit .paper .reading-sheet{background:#eee1c8}
+  .mobile-fit .light .reading-sheet{background:#f4f3ec}
+  .mobile-fit :is(.navy,.cover) .reading-sheet{background:#20343e;color:#f8eee0}
+  .mobile-fit .reading-sheet .leaf-notes{padding-top:13px}
+  .controls{grid-template-columns:auto minmax(56px,1fr) auto auto auto;gap:5px}
+  .controls button{padding:0 6px}
+  #fit-mode{font-size:.68rem}
+}
+@media(max-width:350px){.controls #prev span,.controls #next span{display:none}}
+@media print{
+  .js .bound-book{max-width:none!important}
+  .reading-sheet{zoom:1!important;width:100%!important;min-height:0!important}
+  .bound-book .reading-frame{height:auto;overflow:visible}
+}
 </style>
 </head>
 <body>
@@ -308,11 +346,12 @@ dt{font-family:Georgia,serif;font-size:1.25rem;color:#815a34;padding-right:17px;
 <article id="trang-20" class="leaf navy" aria-labelledby="t20"><div class="kicker">THÁNG 11.2026</div><h2 id="t20">Từ sân khấu đến phim tài liệu</h2><div class="text"><p>Chuyên trang Nhạc viện lưu lại thông tin về Gala Concert, lễ kỷ niệm và các hoạt động hướng tới mốc 70 năm. Phim Nhạc viện Thành phố Hồ Chí Minh – 70 năm, một dòng chảy âm nhạc do Hãng phim Truyền hình TP.HCM (TFS) và Nhạc viện thực hiện giúp người xem tiếp tục câu chuyện bằng hình ảnh và âm thanh.<sup class="marks"><a href="#note-20-1" data-note="20-1" aria-label="Chú thích 1">1</a>,<a href="#note-20-2" data-note="20-2" aria-label="Chú thích 2">2</a></sup></p><p>Kỷ yếu chính thức cung cấp một lối đọc khác về chặng đường 1956–2026. Có thể mở kỷ yếu và phim từ phần chú thích dưới đây.<sup class="marks"><a href="#note-20-3" data-note="20-3" aria-label="Chú thích 3">3</a></sup></p></div><footer class="leaf-notes" aria-label="Chú thích và nguồn"><ol><li><a id="note-20-1" href="https://hcmcons.net.vn/70nam" target="_blank" rel="noopener noreferrer">Nhạc viện TP.HCM · Chuyên trang 70 năm ↗</a></li><li><a id="note-20-2" href="https://www.youtube.com/watch?v=_-SFvnHL6pY" target="_blank" rel="noopener noreferrer">Xem phim tài liệu trên YouTube ↗</a></li><li><a id="note-20-3" href="https://hcmcons.net.vn/kyyeu" target="_blank" rel="noopener noreferrer">Kỷ yếu chính thức 1956–2026 ↗</a></li></ol></footer><span class="folio">20</span></article>
 <article id="trang-21" class="leaf paper" aria-labelledby="t21"><div class="kicker">KHÉP SÁCH</div><h2 id="t21">Bốn tên gọi, một dòng thời gian</h2><div class="text"><p>1956 — Trường Quốc gia Âm nhạc Sài Gòn. 1960 — Trường Quốc gia Âm nhạc và Kịch nghệ Sài Gòn. 1975 — Trường Quốc gia Âm nhạc Thành phố Hồ Chí Minh. Từ 1981 — Nhạc viện Thành phố Hồ Chí Minh.<sup class="marks"><a href="#note-21-1" data-note="21-1" aria-label="Chú thích 1">1</a></sup></p><p>Cuốn sách dừng ở lễ kỷ niệm năm 2026. Chuyên trang, kỷ yếu và fanpage của Nhạc viện là các địa chỉ để tiếp tục tra cứu lịch sử và theo dõi những hoạt động sau mốc 70 năm.<sup class="marks"><a href="#note-21-2" data-note="21-2" aria-label="Chú thích 2">2</a>,<a href="#note-21-3" data-note="21-3" aria-label="Chú thích 3">3</a>,<a href="#note-21-4" data-note="21-4" aria-label="Chú thích 4">4</a></sup></p><button class="read" data-go="1">Về bìa ↑</button></div><footer class="leaf-notes" aria-label="Chú thích và nguồn"><ol><li><a id="note-21-1" href="https://hcmcons.vn/ve-chung-toi" target="_blank" rel="noopener noreferrer">Nhạc viện TP.HCM · Giới thiệu ↗</a></li><li><a id="note-21-2" href="https://hcmcons.net.vn/70nam" target="_blank" rel="noopener noreferrer">Nhạc viện TP.HCM · Chuyên trang 70 năm ↗</a></li><li><a id="note-21-3" href="https://hcmcons.net.vn/kyyeu" target="_blank" rel="noopener noreferrer">Kỷ yếu chính thức 1956–2026 ↗</a></li><li><a id="note-21-4" href="https://www.facebook.com/nhacvientphcm.1956/" target="_blank" rel="noopener noreferrer">Fanpage Nhạc viện TP.HCM ↗</a></li></ol></footer><span class="folio">21</span></article>
 </div>
-<p class="turn-hint" hidden>Kéo góc trang hoặc vuốt để lật</p>
+<p class="turn-hint" hidden>Bấm trang phải để lật tới, trang trái để lật lui</p>
 <nav class="controls" aria-label="Điều khiển sách" hidden>
 <button id="prev" aria-label="Trang trước">← <span>Trước</span></button>
 <label class="toc-picker"><span aria-hidden="true">Mục lục</span><select id="toc" aria-label="Mục lục"><option value="1">01 · Hành trình 70 năm</option><option value="2">02 · Mục lục</option><option value="3">03 · Trường Quốc gia Âm nhạc Sài Gòn</option><option value="4">04 · Âm nhạc và Kịch nghệ trên đường Nguyễn Du</option><option value="5">05 · Tên trường mới, những đơn vị mới</option><option value="6">06 · Tên gọi Nhạc viện TP. Hồ Chí Minh</option><option value="7">07 · Ba lần nhận Huân chương Lao động</option><option value="8">08 · Khoa Dây được tổ chức lại</option><option value="9">09 · Đào tạo năng khiếu và dấu mốc 2011</option><option value="10">10 · Hợp xướng Yale trong năm kỷ niệm 60 năm</option><option value="11">11 · Sáu thập niên nhìn lại</option><option value="12">12 · Mở đầu năm kỷ niệm</option><option value="13">13 · New Generation</option><option value="14">14 · Khai giảng trong năm 70 tuổi</option><option value="15">15 · Thanh âm còn mãi</option><option value="16">16 · Bảy thập niên đào tạo qua một hội thảo</option><option value="17">17 · Dâng hoa trước ngày lễ</option><option value="18">18 · Lễ kỷ niệm 70 năm</option><option value="19">19 · Beethoven trong buổi lễ</option><option value="20">20 · Từ sân khấu đến phim tài liệu</option><option value="21">21 · Bốn tên gọi, một dòng thời gian</option></select></label>
 <output id="counter" aria-live="polite"></output>
+<button type="button" id="fit-mode" hidden aria-pressed="true">Chữ lớn</button>
 <button id="next" aria-label="Trang sau"><span>Sau</span> →</button>
 </nav>
 </main>
@@ -355,6 +394,10 @@ const next = document.querySelector('#next');
 const mobile = matchMedia('(max-width:780px)');
 let current = 1;
 let pageFlip;
+let layoutFrame;
+let enlarged = false;
+const fitButton = document.querySelector('#fit-mode');
+const sheets = new Map();
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let touchStart;
 const editorMode = new URLSearchParams(location.search).has('chinh-sua');
@@ -370,6 +413,37 @@ book.addEventListener('click', event => {
 
 function fromHash() {
   return Number(location.hash.match(/^#trang-(\d+)$/)?.[1]) || 1;
+}
+
+function prepareSheets() {
+  for (const leaf of pages) {
+    const frame = document.createElement('div');
+    frame.className = 'reading-frame';
+    const inner = document.createElement('div');
+    inner.className = 'reading-sheet';
+    inner.append(...leaf.childNodes);
+    frame.append(inner);
+    leaf.append(frame);
+    sheets.set(leaf, {frame, inner});
+  }
+}
+
+function fitSheets() {
+  cancelAnimationFrame(layoutFrame);
+  layoutFrame = requestAnimationFrame(() => {
+    const height = window.visualViewport?.height ?? innerHeight;
+    const chrome = document.querySelector('.top').getBoundingClientRect().height + controls.getBoundingClientRect().height;
+    for (const [leaf, {frame, inner}] of sheets) {
+      if (leaf.hidden || !leaf.clientWidth) continue;
+      const portrait = mobile.matches;
+      const width = portrait ? frame.clientWidth : 490;
+      if (!width) continue;
+      inner.style.width = width + 'px';
+      const available = portrait ? Math.max(180, height - chrome - 14) : frame.clientHeight;
+      const scale = portrait && enlarged ? 1 : Math.min(1, frame.clientWidth / width, available / inner.scrollHeight);
+      inner.style.zoom = String(Math.max(.05, scale));
+    }
+  });
 }
 
 function render(page, direction = '', updateHash = true) {
@@ -404,6 +478,7 @@ function render(page, direction = '', updateHash = true) {
   next.dataset.page = last + 1;
   counter.value = (first === last ? first : first + '–' + last) + ' / ' + pages.length;
   toc.value = current;
+  fitSheets();
   if (mobile.matches && updateHash && !editorMode) window.scrollTo({top:0,behavior:'instant'});
   else if (direction) book.scrollIntoView({block:'nearest'});
   if (updateHash && location.hash !== '#trang-' + current) {
@@ -420,6 +495,7 @@ function syncReader(page, updateHash = true) {
   next.disabled = last >= pages.length;
   counter.value = (first === last ? first : first + '–' + last) + ' / ' + pages.length;
   toc.value = String(current);
+  fitSheets();
   if (updateHash && location.hash !== '#trang-' + current) {
     history.replaceState(null, '', '#trang-' + current);
   }
@@ -475,18 +551,30 @@ mobile.addEventListener('change', () => {
 window.addEventListener('hashchange', () => render(fromHash(), '', false));
 document.documentElement.classList.add('js');
 controls.hidden = false;
+if (!editorMode && (mobile.matches || (window.St?.PageFlip && !reducedMotion.matches))) {
+  prepareSheets();
+  window.addEventListener('resize', fitSheets, {passive:true});
+  window.visualViewport?.addEventListener('resize', fitSheets, {passive:true});
+  book.addEventListener('load', fitSheets, true);
+  document.fonts?.ready.then(fitSheets);
+}
+if (mobile.matches && !editorMode) {
+  book.classList.add('mobile-fit');
+  fitButton.hidden = false;
+  fitButton.addEventListener('click', () => {
+    enlarged = !enlarged;
+    fitButton.textContent = enlarged ? 'Vừa màn hình' : 'Chữ lớn';
+    fitButton.setAttribute('aria-pressed', String(!enlarged));
+    fitSheets();
+    window.scrollTo({top:0,behavior:'instant'});
+  });
+}
 if (window.St?.PageFlip && !mobile.matches && !reducedMotion.matches && !editorMode) {
   book.classList.add('bound-book');
-  for (const [i, leaf] of pages.entries()) {
-    const sheet = document.createElement('div');
-    sheet.className = 'sheet-content';
-    sheet.append(...leaf.childNodes);
-    leaf.append(sheet);
-    if (i === 0) leaf.dataset.density = 'hard';
-  }
+  pages[0].dataset.density = 'hard';
   pageFlip = new window.St.PageFlip(book, {
     width: 490, height: 740, size:'stretch',
-    minWidth: 365, maxWidth: 510, minHeight: 420, maxHeight: 780,
+    minWidth: 145, maxWidth: 510, minHeight: 180, maxHeight: 780,
     startPage: Math.min(pages.length, fromHash()) - 1,
     drawShadow: true, maxShadowOpacity: .45, flippingTime: 900,
     usePortrait: true, autoSize: true, showCover: true,
@@ -498,6 +586,21 @@ if (window.St?.PageFlip && !mobile.matches && !reducedMotion.matches && !editorM
   pageFlip.on('init', () => syncReader(pageFlip.getCurrentPageIndex() + 1, false));
   pageFlip.loadFromHTML(pages);
   document.querySelector('.turn-hint').hidden = false;
+  let pressed;
+  book.addEventListener('pointerdown', event => {
+    if (event.button === 0) pressed = [event.clientX,event.clientY];
+  });
+  book.addEventListener('click', event => {
+    const origin = pressed;
+    pressed = undefined;
+    if (!origin || Math.hypot(event.clientX - origin[0],event.clientY - origin[1]) > 7 ||
+        event.target.closest('a,button,input,select,textarea,label') ||
+        window.getSelection()?.toString()) return;
+    const leaf = event.target.closest('.leaf');
+    if (!leaf) return;
+    const side = leaf.classList.contains('--left') ? 'left' : leaf.classList.contains('--right') ? 'right' : '';
+    turn(side !== 'left');
+  });
 } else {
   render(fromHash(), '', false);
 }
@@ -629,6 +732,7 @@ async function setupBook() {
     if (!response.ok) throw new Error(result.error);
     const saved = result.pages;
     for (const [id, data] of Object.entries(saved)) applyPage(Number(id) - 1, data);
+    fitSheets();
     if (!editorMode) return;
     let version = result.version;
     const form = panel.querySelector('form');
