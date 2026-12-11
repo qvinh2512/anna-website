@@ -13,6 +13,7 @@ const LINKS = [
   { href: '/hoc-thuat',  label: 'Học thuật' },
   { href: '/masterclass', label: 'Masterclass' },
   { href: '/ghi-nhan',   label: 'Ghi nhận' },
+  { href: '/tu-lieu',    label: 'Tư liệu' },
   { href: '/ban-be',     label: 'Bạn bè' },
 ];
 
@@ -23,6 +24,7 @@ const LINKS_EN = [
   { href: '/hoc-thuat',     label: 'Studies' },
   { href: '/masterclass',   label: 'Masterclass' },
   { href: '/en/milestones', label: 'Milestones' },
+  { href: '/tu-lieu',       label: 'Resources' },
   { href: '/ban-be',        label: 'Friends' },
 ];
 
@@ -96,7 +98,7 @@ export default function Navbar() {
           </div>
         </Link>
 
-        <div className="hidden lg:flex items-center gap-6 text-sm font-medium">
+        <div className="hidden lg:flex items-center gap-4 xl:gap-6 text-sm font-medium">
           {links.map(l => (
             <Link key={l.href} href={l.href}
               className={`relative py-1 transition-colors ${isActive(l.href)
