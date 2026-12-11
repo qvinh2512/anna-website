@@ -332,6 +332,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #rich-body blockquote,.leaf .text blockquote{margin:.6em 0;padding-left:1em;border-left:2px solid #aa8b61}
 .leaf .text h3,.leaf .text h4{margin:.5em 0;line-height:1.25}
 .leaf .text li p{margin:.2em 0}
+ .leaf h1,.leaf h2{white-space:pre-line}
+#title-break-help{margin:4px 0 9px;font-size:.83rem;color:#ded6c8}
 </style>
 </head>
 <body>
@@ -343,7 +345,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <form hidden>
 <label>Trang đang chỉnh <select name="page"></select></label>
 <div id="chapter-editor" hidden><label>Các dòng mục lục<textarea name="chapters" rows="7" maxlength="5000"></textarea></label><p>Mỗi dòng theo mẫu: Mốc thời gian | Tên mục | Số trang. Ví dụ: 1956–1976 | Thành lập và những lần đổi tên | 3.</p></div>
-<label>Tiêu đề <input name="title" required maxlength="180"></label>
+<label>Tiêu đề <textarea name="title" rows="2" required maxlength="180" aria-describedby="title-break-help"></textarea></label>
+<p id="title-break-help">Nhấn Enter tại vị trí muốn ngắt dòng trong tiêu đề.</p>
 <label>Mốc thời gian <input name="date" maxlength="100"></label>
 <div class="rich-field">
   <p id="rich-label">Nội dung</p>
@@ -360,13 +363,14 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     <button type="button" data-command="insertOrderedList" title="Danh sách đánh số">1. Đánh số</button>
     <button type="button" data-command="createLink">Gắn link</button>
     <button type="button" data-command="removeFormat">Xóa định dạng</button>
+    <button type="button" data-command="insertLineBreak" title="Xuống dòng trong cùng đoạn (Shift + Enter)">↵ Xuống dòng</button>
     <button type="button" data-command="undo" aria-label="Hoàn tác" title="Hoàn tác">↶</button>
     <button type="button" data-command="redo" aria-label="Làm lại" title="Làm lại">↷</button>
   </div>
   <div id="rich-body" contenteditable="true" role="textbox" aria-labelledby="rich-label" aria-multiline="true" spellcheck="true"></div>
   <input type="hidden" name="body"><input type="hidden" name="richBody">
 </div>
-<p>Dùng Enter để xuống đoạn. Dùng [1], [2] để gắn chú thích theo thứ tự nguồn.</p>
+<p>Enter để tạo đoạn mới. Shift + Enter hoặc nút Xuống dòng để ngắt dòng trong cùng đoạn. Dùng [1], [2] để gắn chú thích theo thứ tự nguồn.</p>
 <label>Nguồn, mỗi dòng một mục <textarea name="sources" rows="5" placeholder="Tên nguồn | https://…"></textarea></label>
 <label>Ảnh <input name="image" maxlength="1500" placeholder="original hoặc URL HTTPS"></label>
 <p>Nhập original để dùng ảnh gốc của trang. Để trống để ẩn ảnh.</p>
@@ -405,7 +409,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <article id="trang-21" class="leaf paper" aria-labelledby="t21"><div class="kicker">KHÉP SÁCH</div><h2 id="t21">Bốn tên gọi, một dòng thời gian</h2><div class="text"><p>1956 — Trường Quốc gia Âm nhạc Sài Gòn. 1960 — Trường Quốc gia Âm nhạc và Kịch nghệ Sài Gòn. 1975 — Trường Quốc gia Âm nhạc Thành phố Hồ Chí Minh. Từ 1981 — Nhạc viện Thành phố Hồ Chí Minh.<sup class="marks"><a href="#note-21-1" data-note="21-1" aria-label="Chú thích 1">1</a></sup></p><p>Cuốn sách dừng ở lễ kỷ niệm năm 2026. Chuyên trang, kỷ yếu và fanpage của Nhạc viện là các địa chỉ để tiếp tục tra cứu lịch sử và theo dõi những hoạt động sau mốc 70 năm.<sup class="marks"><a href="#note-21-2" data-note="21-2" aria-label="Chú thích 2">2</a>,<a href="#note-21-3" data-note="21-3" aria-label="Chú thích 3">3</a>,<a href="#note-21-4" data-note="21-4" aria-label="Chú thích 4">4</a></sup></p><button class="read" data-go="22">Khép sách →</button></div><footer class="leaf-notes" aria-label="Chú thích và nguồn"><ol><li><a id="note-21-1" href="https://hcmcons.vn/ve-chung-toi" target="_blank" rel="noopener noreferrer">Nhạc viện TP.HCM · Giới thiệu ↗</a></li><li><a id="note-21-2" href="https://hcmcons.net.vn/70nam" target="_blank" rel="noopener noreferrer">Nhạc viện TP.HCM · Chuyên trang 70 năm ↗</a></li><li><a id="note-21-3" href="https://hcmcons.net.vn/kyyeu" target="_blank" rel="noopener noreferrer">Kỷ yếu chính thức 1956–2026 ↗</a></li><li><a id="note-21-4" href="https://www.facebook.com/nhacvientphcm.1956/" target="_blank" rel="noopener noreferrer">Fanpage Nhạc viện TP.HCM ↗</a></li></ol></footer><span class="folio">21</span></article>
 <article id="trang-22" class="leaf navy back-cover" data-density="hard" aria-labelledby="t22">
   <div class="kicker">1956–2026</div>
-  <h2 id="t22">Nhạc viện TP. Hồ Chí Minh</h2>
+  <h2 id="t22">Nhạc viện
+TP. Hồ Chí Minh</h2>
   <div class="text"><button class="read" data-go="1">Về bìa đầu</button></div>
   <span class="folio" hidden></span>
 </article>
@@ -813,10 +818,18 @@ function installRichEditor(form, fields) {
   };
 }
 
+function pageTitle(index, title) {
+  const normalized = title.normalize('NFC');
+  if (index === pages.length - 1 && normalized === 'Nhạc viện TP. Hồ Chí Minh') {
+    return 'Nhạc viện\nTP. Hồ Chí Minh';
+  }
+  return normalized;
+}
+
 function applyPage(index, data) {
   const leaf = pages[index];
   const original = baseLeaves[index];
-  leaf.querySelector('h1,h2').textContent = data.title.normalize('NFC');
+  leaf.querySelector('h1,h2').textContent = pageTitle(index, data.title);
   leaf.querySelector('.kicker').textContent = data.date;
   leaf.classList.remove(...themes);
   leaf.classList.add(data.theme);
@@ -953,7 +966,7 @@ async function setupBook() {
       const data = saved[id] || originals[id - 1];
       fields.richBody.value = data.richBody ?? '';
       for (const key of editableKeys) {
-        fields[key].value = data[key];
+        fields[key].value = key === 'title' ? pageTitle(id - 1, data.title) : data[key];
       }
       fields.chapters.value = id === 2
         ? (data.chapters ?? originals[id - 1].chapters).map(entry => [entry.date, entry.title, entry.page].join(' | ')).join('\n')
