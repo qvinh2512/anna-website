@@ -115,14 +115,14 @@ export default function ResourcesPage() {
   return (
     <main className="mx-auto max-w-5xl px-5 py-10 sm:py-16">
       <header className="mb-8 border-b border-stone-200 pb-6 dark:border-stone-700">
-        <h1 className="font-serif text-4xl font-semibold sm:text-5xl">Tư liệu</h1>
+        <h1 className="font-sans tracking-normal text-4xl font-semibold sm:text-5xl">Tư liệu</h1>
         <p className="mt-3 text-sm text-stone-600 dark:text-stone-300">Sách, tài liệu và tư liệu về âm nhạc.</p>
       </header>
       <ul className="grid gap-4 sm:grid-cols-2">
         {[book, ...items].map(item => (
           <li key={item.id} className="rounded-2xl border border-stone-200 bg-stone-50 p-5 dark:border-stone-700 dark:bg-stone-900">
             <p className="text-sm font-semibold text-rose-700 dark:text-rose-300">{item.kind}</p>
-            <h2 className="mt-2 font-serif text-2xl font-semibold leading-tight">{item.title}</h2>
+            <h2 className="mt-2 font-sans tracking-normal text-2xl font-semibold leading-tight">{item.title}</h2>
             {item.description && <p className="mt-2 text-sm leading-6 text-stone-600 dark:text-stone-300">{item.description}</p>}
             <div className="mt-4 flex flex-wrap gap-3">
               <a className="font-medium text-rose-700 underline underline-offset-4 dark:text-rose-300" href={item.url}>
@@ -137,7 +137,7 @@ export default function ResourcesPage() {
       </ul>
       {admin && ready && (
         <section id="manage-resources" className="mt-10 scroll-mt-24 rounded-2xl border border-stone-200 p-5 dark:border-stone-700">
-          <h2 className="font-serif text-2xl font-semibold">{form.id ? 'Sửa tư liệu' : 'Thêm tư liệu'}</h2>
+          <h2 className="font-sans tracking-normal text-2xl font-semibold">{form.id ? 'Sửa tư liệu' : 'Thêm tư liệu'}</h2>
           <form className="mt-4 grid gap-4" onSubmit={save}>
             <label>Tiêu đề<input className={field} required maxLength={160} value={form.title} onChange={e => setForm({ ...form, title: e.target.value })} /></label>
             <label>Loại tư liệu<input className={field} required maxLength={45} value={form.kind} onChange={e => setForm({ ...form, kind: e.target.value })} /></label>
