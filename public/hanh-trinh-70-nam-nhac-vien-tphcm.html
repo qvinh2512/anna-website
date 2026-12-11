@@ -321,6 +321,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .back-cover .kicker{color:#d9b786}
 .back-cover figure img,.bound-book .back-cover .reading-sheet figure img{max-height:440px;object-fit:contain;aspect-ratio:auto}
 .back-cover .folio{display:none}
+#book-editor{scroll-margin-top:12px}
+.edit-leaf{align-self:flex-start;margin:0 0 12px;font-size:.8rem;padding:4px 10px;min-height:36px}
+@media print{.edit-leaf{display:none}}
 </style>
 </head>
 <body>
@@ -330,7 +333,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <h2>Chỉnh sửa sách Nhạc viện</h2>
 <p><a href="/dang-nhap">Đăng nhập quản trị</a> · <a href="/admin">Về quản trị</a></p>
 <form hidden>
-<label>Trang <select name="page"></select></label>
+<label>Trang đang chỉnh <select name="page"></select></label>
 <label>Tiêu đề <input name="title" required maxlength="180"></label>
 <label>Mốc thời gian <input name="date" maxlength="100"></label>
 <label>Nội dung <textarea name="body" rows="7" maxlength="10000"></textarea></label>
@@ -425,6 +428,7 @@ const prev = document.querySelector('#prev');
 const next = document.querySelector('#next');
 const mobile = matchMedia('(max-width:780px)');
 let current = 1;
+let syncEditorPage;
 let pageFlip;
 let layoutFrame;
 const sheets = new Map();
@@ -503,6 +507,7 @@ function render(page, direction = '', updateHash = true) {
   next.dataset.page = last + 1;
   counter.value = first === pages.length ? 'Bìa 4' : (first === last ? first : first + '–' + last) + ' / ' + (pages.length - 1);
   toc.value = current;
+  syncEditorPage?.(current);
   fitSheets();
   if (mobile.matches && updateHash && !editorMode) window.scrollTo({top:0,behavior:'instant'});
   else if (direction) book.scrollIntoView({block:'nearest'});
@@ -757,17 +762,28 @@ async function setupBook() {
     fields.page.replaceChildren(...originals.map((page, index) => new Option(
       (index === pages.length - 1 ? 'Bìa 4 · ' : String(index + 1).padStart(2,'0') + ' · ') + (saved[index+1]?.title || page.title), String(index + 1)
     )));
-    function load() {
-      const id = Number(fields.page.value);
+    const editableKeys = ['title','date','body','caption','image','alt','theme','font','align'];
+    const draftKeys = [...editableKeys, 'sources'];
+    const drafts = new Map();
+    let editing = current;
+    const pageLabel = id => id === pages.length ? 'Bìa 4' : 'trang ' + id;
+
+    function load(id) {
+      fields.page.value = String(id);
+      const pending = drafts.get(id);
+      if (pending) {
+        for (const key of draftKeys) fields[key].value = pending[key];
+        return;
+      }
       const data = saved[id] || originals[id - 1];
-      for (const key of ['title','date','body','caption','image','alt','theme','font','align']) {
+      for (const key of editableKeys) {
         fields[key].value = data[key];
       }
       fields.sources.value = data.sources.map(source => source.label + ' | ' + source.url).join('\n');
     }
     function draft() {
       const result = {};
-      for (const key of ['title','date','body','caption','image','alt','theme','font','align']) {
+      for (const key of editableKeys) {
         result[key] = fields[key].value.trim().normalize('NFC');
       }
       result.sources = fields.sources.value.split('\n').filter(line=>line.trim()).map(line=>{
@@ -788,11 +804,28 @@ async function setupBook() {
       }
       return result;
     }
-    fields.page.value = current;
+    syncEditorPage = id => {
+      if (id === editing) return;
+      drafts.set(editing, Object.fromEntries(draftKeys.map(key => [key, fields[key].value])));
+      editing = id;
+      load(id);
+      status.value = 'Đang chỉnh ' + pageLabel(id) + '.';
+    };
     fields.page.addEventListener('change', () => {
-      load();
-      render(Number(fields.page.value), '', false);
+      render(Number(fields.page.value));
     });
+    for (const [index, leaf] of pages.entries()) {
+      const edit = document.createElement('button');
+      edit.type = 'button';
+      edit.className = 'read edit-leaf';
+      edit.textContent = 'Sửa ' + pageLabel(index + 1);
+      edit.addEventListener('click', () => {
+        render(index + 1);
+        fields.title.focus({preventScroll:true});
+        panel.scrollIntoView({block:'start'});
+      });
+      leaf.querySelector('.kicker').before(edit);
+    }
     form.querySelector('[data-preview]').addEventListener('click', () => {
       try {
         applyPage(Number(fields.page.value) - 1, draft());
@@ -806,6 +839,7 @@ async function setupBook() {
       const publish = form.querySelector('[type=submit]');
       try {
         const data = draft();
+        const submitted = Object.fromEntries(draftKeys.map(key => [key, fields[key].value]));
         publish.disabled = true;
         status.value = 'Đang lưu…';
         const response = await fetch(endpoint, {
@@ -818,14 +852,18 @@ async function setupBook() {
         version = result.version;
         applyPage(id - 1,data);
         fields.page.options[id - 1].textContent = (id === pages.length ? 'Bìa 4' : id) + ' · ' + data.title;
-        render(id,'',false);
-        status.value = 'Đã lưu và xuất bản trang ' + id + '.';
+        const latestDraft = editing === id
+          ? Object.fromEntries(draftKeys.map(key => [key, fields[key].value]))
+          : drafts.get(id);
+        if (latestDraft && draftKeys.every(key => latestDraft[key] === submitted[key])) drafts.delete(id);
+        status.value = 'Đã lưu và xuất bản ' + pageLabel(id) + '.'
+          + (editing !== id ? ' Đang chỉnh ' + pageLabel(editing) + '.' : '');
       } catch (error) { status.value = error.message || 'Không lưu được.'; }
       finally { publish.disabled = false; }
     });
-    load();
+    load(editing);
     form.hidden = false;
-    status.value = 'Chọn trang cần sửa.';
+    status.value = 'Đang chỉnh ' + pageLabel(editing) + '.';
   } catch (error) {
     if (editorMode) status.value = error.message || 'Không mở được trình chỉnh sửa.';
   }
