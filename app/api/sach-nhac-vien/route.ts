@@ -24,9 +24,9 @@ function httpsUrl(value: string) {
 }
 
 function valid(value: unknown): value is Data {
-  if (!object(value) || Object.keys(value).length > 21) return false
+  if (!object(value) || Object.keys(value).length > 22) return false
   return Object.entries(value).every(([id, page]) => {
-    if (!/^(?:[1-9]|1[0-9]|2[01])$/.test(id) || !object(page)) return false
+    if (!/^(?:[1-9]|1[0-9]|2[0-2])$/.test(id) || !object(page)) return false
     const { title, date, body, caption, image, alt, theme, font, align, sources } = page
     if (typeof title !== 'string' || !title.trim() || title.length > 180) return false
     if (typeof date !== 'string' || date.length > 100) return false
