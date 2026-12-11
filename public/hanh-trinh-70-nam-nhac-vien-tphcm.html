@@ -292,8 +292,27 @@ dt{font-family:Georgia,serif;font-size:1.25rem;color:#815a34;padding-right:17px;
 @media(max-width:350px){.controls #prev span,.controls #next span{display:none}}
 @media print{
   .js .bound-book{max-width:none!important}
-  .reading-sheet{zoom:1!important;width:100%!important;min-height:0!important}
+  .reading-sheet{transform:none!important;position:static!important;width:100%!important;min-height:0!important}
   .bound-book .reading-frame{height:auto;overflow:visible}
+}
+
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.bound-book .reading-frame{position:relative;display:block}
+.bound-book .reading-sheet{position:absolute;top:0;left:50%;transform:translateX(-50%) scale(var(--reading-scale,1));transform-origin:center top}
+@media(max-width:780px){
+  .js .bound-book{max-width:min(calc(100% - 20px), 490px,calc((100svh - 145px) * .662162))!important;margin:12px auto 0}
+  .js .bound-book .leaf{padding:0}
+  .bound-book .reading-sheet{min-height:574px;padding:19px 22px 16px}
+  .bound-book .reading-sheet h1{font-size:43px}
+  .bound-book .reading-sheet h2{font-size:28px;line-height:1.13}
+  .bound-book .reading-sheet .text{font-size:15px;line-height:1.54}
+  .bound-book .reading-sheet .leaf-notes{padding-top:12px}
+  .bound-book .reading-sheet figure img{max-height:172px;object-fit:contain}
+  .bound-book .reading-sheet .folio{margin-top:6px}
+  .bound-book .leaf[data-font=small] .text{font-size:13px}
+  .bound-book .leaf[data-font=large] .text{font-size:17px}
+  .turn-hint:not([hidden]){display:block;color:#685744;margin:9px 0 0}
+  .controls{grid-template-columns:auto 1fr auto auto}
 }
 </style>
 </head>
@@ -351,7 +370,7 @@ dt{font-family:Georgia,serif;font-size:1.25rem;color:#815a34;padding-right:17px;
 <button id="prev" aria-label="Trang trước">← <span>Trước</span></button>
 <label class="toc-picker"><span aria-hidden="true">Mục lục</span><select id="toc" aria-label="Mục lục"><option value="1">01 · Hành trình 70 năm</option><option value="2">02 · Mục lục</option><option value="3">03 · Trường Quốc gia Âm nhạc Sài Gòn</option><option value="4">04 · Âm nhạc và Kịch nghệ trên đường Nguyễn Du</option><option value="5">05 · Tên trường mới, những đơn vị mới</option><option value="6">06 · Tên gọi Nhạc viện TP. Hồ Chí Minh</option><option value="7">07 · Ba lần nhận Huân chương Lao động</option><option value="8">08 · Khoa Dây được tổ chức lại</option><option value="9">09 · Đào tạo năng khiếu và dấu mốc 2011</option><option value="10">10 · Hợp xướng Yale trong năm kỷ niệm 60 năm</option><option value="11">11 · Sáu thập niên nhìn lại</option><option value="12">12 · Mở đầu năm kỷ niệm</option><option value="13">13 · New Generation</option><option value="14">14 · Khai giảng trong năm 70 tuổi</option><option value="15">15 · Thanh âm còn mãi</option><option value="16">16 · Bảy thập niên đào tạo qua một hội thảo</option><option value="17">17 · Dâng hoa trước ngày lễ</option><option value="18">18 · Lễ kỷ niệm 70 năm</option><option value="19">19 · Beethoven trong buổi lễ</option><option value="20">20 · Từ sân khấu đến phim tài liệu</option><option value="21">21 · Bốn tên gọi, một dòng thời gian</option></select></label>
 <output id="counter" aria-live="polite"></output>
-<button type="button" id="fit-mode" hidden aria-pressed="true">Chữ lớn</button>
+
 <button id="next" aria-label="Trang sau"><span>Sau</span> →</button>
 </nav>
 </main>
@@ -395,8 +414,6 @@ const mobile = matchMedia('(max-width:780px)');
 let current = 1;
 let pageFlip;
 let layoutFrame;
-let enlarged = false;
-const fitButton = document.querySelector('#fit-mode');
 const sheets = new Map();
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let touchStart;
@@ -431,17 +448,12 @@ function prepareSheets() {
 function fitSheets() {
   cancelAnimationFrame(layoutFrame);
   layoutFrame = requestAnimationFrame(() => {
-    const height = window.visualViewport?.height ?? innerHeight;
-    const chrome = document.querySelector('.top').getBoundingClientRect().height + controls.getBoundingClientRect().height;
     for (const [leaf, {frame, inner}] of sheets) {
-      if (leaf.hidden || !leaf.clientWidth) continue;
-      const portrait = mobile.matches;
-      const width = portrait ? frame.clientWidth : 490;
-      if (!width) continue;
+      if (leaf.hidden || !frame.clientWidth || !frame.clientHeight) continue;
+      const width = mobile.matches ? 380 : 490;
       inner.style.width = width + 'px';
-      const available = portrait ? Math.max(180, height - chrome - 14) : frame.clientHeight;
-      const scale = portrait && enlarged ? 1 : Math.min(1, frame.clientWidth / width, available / inner.scrollHeight);
-      inner.style.zoom = String(Math.max(.05, scale));
+      const scale = Math.min(frame.clientWidth / width, frame.clientHeight / inner.scrollHeight);
+      inner.style.setProperty('--reading-scale', String(scale));
     }
   });
 }
@@ -551,30 +563,19 @@ mobile.addEventListener('change', () => {
 window.addEventListener('hashchange', () => render(fromHash(), '', false));
 document.documentElement.classList.add('js');
 controls.hidden = false;
-if (!editorMode && (mobile.matches || (window.St?.PageFlip && !reducedMotion.matches))) {
+if (!editorMode && window.St?.PageFlip && !reducedMotion.matches) {
   prepareSheets();
   window.addEventListener('resize', fitSheets, {passive:true});
   window.visualViewport?.addEventListener('resize', fitSheets, {passive:true});
   book.addEventListener('load', fitSheets, true);
   document.fonts?.ready.then(fitSheets);
 }
-if (mobile.matches && !editorMode) {
-  book.classList.add('mobile-fit');
-  fitButton.hidden = false;
-  fitButton.addEventListener('click', () => {
-    enlarged = !enlarged;
-    fitButton.textContent = enlarged ? 'Vừa màn hình' : 'Chữ lớn';
-    fitButton.setAttribute('aria-pressed', String(!enlarged));
-    fitSheets();
-    window.scrollTo({top:0,behavior:'instant'});
-  });
-}
-if (window.St?.PageFlip && !mobile.matches && !reducedMotion.matches && !editorMode) {
+if (window.St?.PageFlip && !reducedMotion.matches && !editorMode) {
   book.classList.add('bound-book');
   pages[0].dataset.density = 'hard';
   pageFlip = new window.St.PageFlip(book, {
     width: 490, height: 740, size:'stretch',
-    minWidth: 145, maxWidth: 510, minHeight: 180, maxHeight: 780,
+    minWidth: mobile.matches ? 410 : 145, maxWidth: 510, minHeight: 180, maxHeight: 780,
     startPage: Math.min(pages.length, fromHash()) - 1,
     drawShadow: true, maxShadowOpacity: .45, flippingTime: 900,
     usePortrait: true, autoSize: true, showCover: true,
@@ -585,10 +586,12 @@ if (window.St?.PageFlip && !mobile.matches && !reducedMotion.matches && !editorM
   pageFlip.on('changeOrientation', () => syncReader(pageFlip.getCurrentPageIndex() + 1, false));
   pageFlip.on('init', () => syncReader(pageFlip.getCurrentPageIndex() + 1, false));
   pageFlip.loadFromHTML(pages);
-  document.querySelector('.turn-hint').hidden = false;
+  const turnHint = document.querySelector('.turn-hint');
+  if (mobile.matches) turnHint.textContent = 'Vuốt ngang để lật trang';
+  turnHint.hidden = false;
   let pressed;
   book.addEventListener('pointerdown', event => {
-    if (event.button === 0) pressed = [event.clientX,event.clientY];
+    if (event.pointerType === 'mouse' && event.button === 0) pressed = [event.clientX,event.clientY];
   });
   book.addEventListener('click', event => {
     const origin = pressed;
