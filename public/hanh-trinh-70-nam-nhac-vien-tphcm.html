@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Sách lật 1956–2026 về Nhạc viện TP. Hồ Chí Minh, từ Trường Quốc gia Âm nhạc Sài Gòn đến lễ kỷ niệm 70 năm.">
 <title>Hành trình 70 năm Nhạc viện TP. Hồ Chí Minh</title>
 <style>
@@ -214,11 +214,54 @@ dt{font-family:Georgia,serif;font-size:1.25rem;color:#815a34;padding-right:17px;
   .sheet-content{height:auto;overflow:visible}
   .bound-book .stf__item:not(.leaf),.stf__outerShadow,.stf__innerShadow,.stf__hardShadow,.stf__hardInnerShadow{display:none!important}
 }
+
+.toc-picker{min-width:0}.toc-picker span{display:none}
+.controls .toc-picker select{max-width:100%;width:244px}
+@media(max-width:780px){
+  html{scroll-padding-bottom:96px}
+  body{background:#ede6d8;color:#253239}
+  .shell{padding:0 0 calc(82px + env(safe-area-inset-bottom));width:100%}
+  .top{margin:0;padding:14px max(17px,env(safe-area-inset-right)) 13px max(17px,env(safe-area-inset-left));background:#23343e;color:#fff4df;font-size:.82rem}
+  .top a{text-decoration:none}
+  .top .brand{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem}
+  .top span{display:none}
+  .book,.js .book{display:block;margin:0;perspective:none;touch-action:pan-y}
+  .js .leaf,.leaf{width:100%;min-height:0;margin:0;padding:26px 23px 24px;border:0;border-radius:0;box-shadow:none;overflow:visible}
+  .leaf h2{font-size:clamp(1.62rem,7vw,2.18rem);line-height:1.14;margin-bottom:14px}
+  .leaf h1{font-size:clamp(2.4rem,10vw,3.6rem);line-height:1.06}
+  .leaf .subtitle{font-size:1.18rem}
+  .leaf .kicker{font-size:.65rem;margin-bottom:10px}
+  .leaf .text{font-size:1rem;line-height:1.62}
+  .leaf figure{margin:16px 0 0}
+  .leaf figure img{height:auto;aspect-ratio:auto;object-fit:contain;background:transparent;border-radius:4px}
+  .leaf figcaption{margin-top:9px;font-size:.79rem}
+  .leaf-notes{padding-top:20px;overflow-wrap:anywhere}
+  .leaf-notes ol{font-size:.81rem;line-height:1.55}
+  .leaf-notes li{margin:5px 0}
+  .folio{position:static;display:block;text-align:right;margin-top:12px}
+  .js .leaf.forward{animation:mobile-next .25s ease-out both}
+  .js .leaf.back{animation:mobile-back .25s ease-out both}
+  .turn-hint{display:none}
+  .controls{position:fixed;z-index:5;left:0;right:0;bottom:0;display:grid;grid-template-columns:auto 1fr auto auto;gap:8px;padding:9px max(12px,env(safe-area-inset-right)) calc(9px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:#23343e;color:#fff3de;box-shadow:0 -5px 18px #14242a24}
+  .controls[hidden]{display:none}
+  .controls button,.toc-picker{min-height:44px;border-radius:7px;padding:0 9px;font-size:.78rem;white-space:nowrap}
+  .controls output{text-align:center;font-size:.72rem}
+  .toc-picker{position:relative;display:grid;place-items:center;border:1px solid #f6e8c747;padding:0 4px;cursor:pointer}
+  .toc-picker span{display:block}
+  .controls .toc-picker select{position:absolute;inset:0;width:100%;height:100%;max-width:none;opacity:0;cursor:pointer}
+  .toc-picker:focus-within{outline:2px solid #dcbf89}
+  .editor-style{padding-inline:4px}
+  #book-editor{color:#f2e9da;margin-top:0}
+}
+@keyframes mobile-next{from{opacity:.5;transform:translateX(12px)}to{opacity:1;transform:none}}
+@keyframes mobile-back{from{opacity:.5;transform:translateX(-12px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.js .leaf.forward,.js .leaf.back{animation:none!important}}
+@media print{.controls,.top{display:none!important}.shell{padding:0}}
 </style>
 </head>
 <body>
 <main class="shell">
-<header class="top"><a class="brand" href="https://www.annaduyenan.info/ghi-nhan" target="_top">Anna Duyên An</a><span>Nhạc viện TP. Hồ Chí Minh · 1956–2026</span><a href="#trang-20" data-go="20">Tư liệu</a></header>
+<header class="top"><a class="brand" href="/tu-lieu" target="_top">‹ Tư liệu</a><span>Nhạc viện TP. Hồ Chí Minh · 1956–2026</span><a href="#trang-20" data-go="20">Nguồn</a></header>
 <section id="book-editor" hidden>
 <h2>Chỉnh sửa sách Nhạc viện</h2>
 <p><a href="/dang-nhap">Đăng nhập quản trị</a> · <a href="/admin">Về quản trị</a></p>
@@ -267,10 +310,10 @@ dt{font-family:Georgia,serif;font-size:1.25rem;color:#815a34;padding-right:17px;
 </div>
 <p class="turn-hint" hidden>Kéo góc trang hoặc vuốt để lật</p>
 <nav class="controls" aria-label="Điều khiển sách" hidden>
-<button id="prev" aria-label="Trang trước">←</button>
-<select id="toc" aria-label="Mục lục"><option value="1">01 · Hành trình 70 năm</option><option value="2">02 · Mục lục</option><option value="3">03 · Trường Quốc gia Âm nhạc Sài Gòn</option><option value="4">04 · Âm nhạc và Kịch nghệ trên đường Nguyễn Du</option><option value="5">05 · Tên trường mới, những đơn vị mới</option><option value="6">06 · Tên gọi Nhạc viện TP. Hồ Chí Minh</option><option value="7">07 · Ba lần nhận Huân chương Lao động</option><option value="8">08 · Khoa Dây được tổ chức lại</option><option value="9">09 · Đào tạo năng khiếu và dấu mốc 2011</option><option value="10">10 · Hợp xướng Yale trong năm kỷ niệm 60 năm</option><option value="11">11 · Sáu thập niên nhìn lại</option><option value="12">12 · Mở đầu năm kỷ niệm</option><option value="13">13 · New Generation</option><option value="14">14 · Khai giảng trong năm 70 tuổi</option><option value="15">15 · Thanh âm còn mãi</option><option value="16">16 · Bảy thập niên đào tạo qua một hội thảo</option><option value="17">17 · Dâng hoa trước ngày lễ</option><option value="18">18 · Lễ kỷ niệm 70 năm</option><option value="19">19 · Beethoven trong buổi lễ</option><option value="20">20 · Từ sân khấu đến phim tài liệu</option><option value="21">21 · Bốn tên gọi, một dòng thời gian</option></select>
+<button id="prev" aria-label="Trang trước">← <span>Trước</span></button>
+<label class="toc-picker"><span aria-hidden="true">Mục lục</span><select id="toc" aria-label="Mục lục"><option value="1">01 · Hành trình 70 năm</option><option value="2">02 · Mục lục</option><option value="3">03 · Trường Quốc gia Âm nhạc Sài Gòn</option><option value="4">04 · Âm nhạc và Kịch nghệ trên đường Nguyễn Du</option><option value="5">05 · Tên trường mới, những đơn vị mới</option><option value="6">06 · Tên gọi Nhạc viện TP. Hồ Chí Minh</option><option value="7">07 · Ba lần nhận Huân chương Lao động</option><option value="8">08 · Khoa Dây được tổ chức lại</option><option value="9">09 · Đào tạo năng khiếu và dấu mốc 2011</option><option value="10">10 · Hợp xướng Yale trong năm kỷ niệm 60 năm</option><option value="11">11 · Sáu thập niên nhìn lại</option><option value="12">12 · Mở đầu năm kỷ niệm</option><option value="13">13 · New Generation</option><option value="14">14 · Khai giảng trong năm 70 tuổi</option><option value="15">15 · Thanh âm còn mãi</option><option value="16">16 · Bảy thập niên đào tạo qua một hội thảo</option><option value="17">17 · Dâng hoa trước ngày lễ</option><option value="18">18 · Lễ kỷ niệm 70 năm</option><option value="19">19 · Beethoven trong buổi lễ</option><option value="20">20 · Từ sân khấu đến phim tài liệu</option><option value="21">21 · Bốn tên gọi, một dòng thời gian</option></select></label>
 <output id="counter" aria-live="polite"></output>
-<button id="next" aria-label="Trang sau">→</button>
+<button id="next" aria-label="Trang sau"><span>Sau</span> →</button>
 </nav>
 </main>
 <script>
@@ -309,11 +352,12 @@ const toc = document.querySelector('#toc');
 const counter = document.querySelector('#counter');
 const prev = document.querySelector('#prev');
 const next = document.querySelector('#next');
-const mobile = matchMedia('(max-width:740px)');
+const mobile = matchMedia('(max-width:780px)');
 let current = 1;
 let pageFlip;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let touchStart;
+const editorMode = new URLSearchParams(location.search).has('chinh-sua');
 
 book.addEventListener('click', event => {
   const ref = event.target.closest('[data-note]');
@@ -360,7 +404,8 @@ function render(page, direction = '', updateHash = true) {
   next.dataset.page = last + 1;
   counter.value = (first === last ? first : first + '–' + last) + ' / ' + pages.length;
   toc.value = current;
-  if (direction) book.scrollIntoView({block:'nearest'});
+  if (mobile.matches && updateHash && !editorMode) window.scrollTo({top:0,behavior:'instant'});
+  else if (direction) book.scrollIntoView({block:'nearest'});
   if (updateHash && location.hash !== '#trang-' + current) {
     history.replaceState(null, '', '#trang-' + current);
   }
@@ -421,11 +466,16 @@ book.addEventListener('touchend', event => {
   if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.6) turn(dx < 0);
 }, {passive:true});
 book.addEventListener('touchcancel', () => { touchStart = undefined; });
-mobile.addEventListener('change', () => { if (!pageFlip) render(current, '', false); });
+mobile.addEventListener('change', () => {
+  if (!editorMode && !reducedMotion.matches && window.St?.PageFlip) {
+    history.replaceState(null, '', '#trang-' + current);
+    location.reload();
+  } else if (!pageFlip) render(current, '', false);
+});
 window.addEventListener('hashchange', () => render(fromHash(), '', false));
 document.documentElement.classList.add('js');
 controls.hidden = false;
-if (window.St?.PageFlip && !reducedMotion.matches && !new URLSearchParams(location.search).has('chinh-sua')) {
+if (window.St?.PageFlip && !mobile.matches && !reducedMotion.matches && !editorMode) {
   book.classList.add('bound-book');
   for (const [i, leaf] of pages.entries()) {
     const sheet = document.createElement('div');
@@ -452,7 +502,6 @@ if (window.St?.PageFlip && !reducedMotion.matches && !new URLSearchParams(locati
   render(fromHash(), '', false);
 }
 const endpoint = '/api/sach-nhac-vien';
-const editorMode = new URLSearchParams(location.search).has('chinh-sua');
 const themes = ['cover', 'paper', 'ivory', 'light', 'navy'];
 const originals = pages.map(leaf => {
   const toText = element => {
