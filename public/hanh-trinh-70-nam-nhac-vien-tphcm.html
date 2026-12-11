@@ -342,6 +342,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .controls .toc-picker select{font-size:16px}
   #book-editor input,#book-editor textarea,#book-editor select{font-size:16px}
 }
+@media(max-width:780px){
+  .js .book,.js .book.stf__parent{touch-action:manipulation}
+}
 </style>
 </head>
 <body>
@@ -607,17 +610,25 @@ document.addEventListener('keydown', event => {
   }
 });
 book.addEventListener('touchstart', event => {
-  if (pageFlip) return;
-  const touch = event.changedTouches[0];
-  touchStart = [touch.clientX, touch.clientY];
+  touchStart = undefined;
+  if ((pageFlip && !mobile.matches) || event.touches.length !== 1 || (window.visualViewport?.scale ?? 1) > 1.01) return;
+  const touch = event.touches[0];
+  touchStart = [touch.clientX, touch.clientY, touch.identifier];
 }, {passive:true});
 book.addEventListener('touchend', event => {
-  if (!touchStart) return;
-  const touch = event.changedTouches[0];
-  const dx = touch.clientX - touchStart[0];
-  const dy = touch.clientY - touchStart[1];
+  const start = touchStart;
   touchStart = undefined;
-  if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.6) turn(dx < 0);
+  if (!start || event.touches.length || (window.visualViewport?.scale ?? 1) > 1.01) return;
+  const touch = [...event.changedTouches].find(item => item.identifier === start[2]);
+  if (!touch) return;
+  const dx = touch.clientX - start[0];
+  const dy = touch.clientY - start[1];
+  if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+    if (pageFlip && pageFlip.getState() === 'read') {
+      if (dx < 0 && !next.disabled) pageFlip.flipNext('bottom');
+      else if (dx > 0 && !prev.disabled) turn(false);
+    } else if (!pageFlip) turn(dx < 0);
+  }
 }, {passive:true});
 book.addEventListener('touchcancel', () => { touchStart = undefined; });
 mobile.addEventListener('change', () => {
@@ -645,7 +656,7 @@ if (window.St?.PageFlip && !reducedMotion.matches && !editorMode) {
     startPage: Math.min(pages.length, fromHash()) - 1,
     drawShadow: true, maxShadowOpacity: .45, flippingTime: 900,
     usePortrait: true, autoSize: true, showCover: true,
-    mobileScrollSupport: true, clickEventForward: true, useMouseEvents: true,
+    mobileScrollSupport: true, clickEventForward: true, useMouseEvents: !mobile.matches,
     swipeDistance: 20, showPageCorners: true, disableFlipByClick: true,
   });
   pageFlip.on('flip', event => syncReader(event.data + 1));
