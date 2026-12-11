@@ -8,5 +8,15 @@ export const metadata = {
 }
 
 export default function GhiNhanPage() {
-  return <Milestones lang="vi" />
+  return (
+    <>
+      <div className="mx-auto max-w-5xl px-5 pt-6">
+        <a href="/hanh-trinh-70-nam-nhac-vien-tphcm.html"
+          className="block rounded-lg border border-amber-300/40 bg-slate-900 px-5 py-4 text-white">
+          Hành trình 70 năm Nhạc viện TP. Hồ Chí Minh →
+        </a>
+      </div>
+      <Milestones lang="vi" />
+    </>
+  )
 }
