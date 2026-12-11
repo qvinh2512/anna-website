@@ -2,8 +2,8 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useState, useEffect } from 'react';
-import { Menu, X, Moon, Sun, User } from 'lucide-react';
+import { useState, useEffect, useRef } from 'react';
+import { Menu, X, Moon, Sun, User, Search } from 'lucide-react';
 import { createClient } from '../app/lib/supabase/client';
 
 const LINKS = [
@@ -51,6 +51,29 @@ export default function Navbar() {
     return () => sub.subscription.unsubscribe();
   }, []);
   const [isOpen, setIsOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const searchButton = useRef<HTMLButtonElement>(null);
+  const searchInput = useRef<HTMLInputElement>(null);
+  const navigationRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!searchOpen) return;
+    searchInput.current?.focus();
+    const closeOutside = (event: PointerEvent) => {
+      if (event.target instanceof Node && !navigationRef.current?.contains(event.target)) setSearchOpen(false);
+    };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      setSearchOpen(false);
+      searchButton.current?.focus();
+    };
+    document.addEventListener('pointerdown', closeOutside);
+    document.addEventListener('keydown', closeOnEscape);
+    return () => {
+      document.removeEventListener('pointerdown', closeOutside);
+      document.removeEventListener('keydown', closeOnEscape);
+    };
+  }, [searchOpen]);
   const [isDark, setIsDark] = useState(false);
 
   useEffect(() => {
@@ -62,7 +85,7 @@ export default function Navbar() {
   }, []);
 
   // Đóng menu điện thoại khi chuyển trang
-  useEffect(() => { setIsOpen(false) }, [pathname]);
+  useEffect(() => { setIsOpen(false); setSearchOpen(false) }, [pathname]);
 
   const toggleDarkMode = () => {
     if (isDark) {
@@ -83,7 +106,7 @@ export default function Navbar() {
     : (PAIRS.find(([v]) => v === pathname)?.[1] || '/en');
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-white/95 dark:bg-gray-950/95 backdrop-blur-lg border-b border-gray-200 dark:border-gray-800">
+    <nav ref={navigationRef} className="fixed top-0 left-0 right-0 z-50 bg-white/95 dark:bg-gray-950/95 backdrop-blur-lg border-b border-gray-200 dark:border-gray-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
         <Link href="/" className="flex items-center gap-2.5 group min-w-0">
           <div className="w-9 h-9 flex-shrink-0 bg-gradient-to-br from-pink-500 via-violet-500 to-purple-600 rounded-xl flex items-center justify-center text-white text-xl shadow-md group-hover:scale-105 transition-transform"
@@ -110,6 +133,13 @@ export default function Navbar() {
         </div>
 
         <div className="flex items-center gap-1 sm:gap-2 flex-shrink-0">
+          <button ref={searchButton} type="button" aria-expanded={searchOpen} aria-controls="menu-search"
+            aria-label={isEnglish ? 'Search' : 'Tìm kiếm'} title={isEnglish ? 'Search' : 'Tìm kiếm'}
+            onClick={() => { setSearchOpen(open => !open); setIsOpen(false) }}
+            className="grid h-9 w-9 place-items-center rounded-lg text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800">
+            <Search size={19} aria-hidden="true" />
+          </button>
+
           <Link href={switchHref}
             className="px-2.5 py-1.5 text-xs font-semibold tracking-wide rounded-lg border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:border-pink-400 hover:text-pink-600 transition-colors"
             title={isEnglish ? 'Tiếng Việt' : 'English'}>
@@ -139,11 +169,24 @@ export default function Navbar() {
             </Link>
           )}
 
-          <button onClick={() => setIsOpen(!isOpen)} aria-label="Menu" className="lg:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">
+          <button onClick={() => { setIsOpen(!isOpen); setSearchOpen(false) }} aria-label="Menu" className="lg:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">
             {isOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
       </div>
+
+      {searchOpen && (
+        <form id="menu-search" action="/tim-kiem" role="search"
+          className="absolute right-3 top-full mt-2 flex w-[calc(100%-1.5rem)] max-w-sm items-center gap-2 rounded-xl border border-gray-200 bg-white p-2 shadow-lg sm:right-6 dark:border-gray-700 dark:bg-gray-900">
+          <label htmlFor="menu-search-input" className="sr-only">{isEnglish ? 'Search the website' : 'Tìm kiếm trên website'}</label>
+          <input ref={searchInput} id="menu-search-input" name="q" type="search" required maxLength={120}
+            placeholder={isEnglish ? 'Search posts and books…' : 'Tìm bài viết, sách, tư liệu…'}
+            className="min-w-0 flex-1 rounded-lg border border-gray-300 bg-white px-3 py-2 text-base text-gray-900 focus:outline-none focus:ring-2 focus:ring-rose-300 dark:border-gray-700 dark:bg-gray-950 dark:text-white" />
+          <button className="shrink-0 rounded-lg bg-rose-700 px-3 py-2.5 text-sm font-semibold text-white hover:bg-rose-800">
+            {isEnglish ? 'Search' : 'Tìm'}
+          </button>
+        </form>
+      )}
 
       {isOpen && (
         <div className="lg:hidden border-t border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-950 shadow-lg">
