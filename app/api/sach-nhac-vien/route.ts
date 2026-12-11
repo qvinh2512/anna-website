@@ -27,7 +27,7 @@ function valid(value: unknown): value is Data {
   if (!object(value) || Object.keys(value).length > 22) return false
   return Object.entries(value).every(([id, page]) => {
     if (!/^(?:[1-9]|1[0-9]|2[0-2])$/.test(id) || !object(page)) return false
-    const { title, date, body, caption, image, alt, theme, font, align, sources, chapters } = page
+    const { title, date, body, caption, image, alt, theme, font, align, sources, chapters, richBody } = page
     if (chapters !== undefined && (id !== '2' || !Array.isArray(chapters) ||
       chapters.length > 22 || !chapters.every(entry => object(entry) &&
         typeof entry.date === 'string' && !!entry.date.trim() && entry.date.length <= 70 &&
@@ -36,6 +36,7 @@ function valid(value: unknown): value is Data {
     if (typeof title !== 'string' || !title.trim() || title.length > 180) return false
     if (typeof date !== 'string' || date.length > 100) return false
     if (typeof body !== 'string' || body.length > 10000) return false
+    if (richBody !== undefined && (typeof richBody !== 'string' || richBody.length > 40000)) return false
     if (typeof caption !== 'string' || caption.length > 1000) return false
     if (typeof alt !== 'string' || alt.length > 400) return false
     if (typeof image !== 'string' || image.length > 1500 ||
