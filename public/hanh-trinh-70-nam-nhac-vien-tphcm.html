@@ -334,6 +334,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <p><a href="/dang-nhap">Đăng nhập quản trị</a> · <a href="/admin">Về quản trị</a></p>
 <form hidden>
 <label>Trang đang chỉnh <select name="page"></select></label>
+<div id="chapter-editor" hidden><label>Các dòng mục lục<textarea name="chapters" rows="7" maxlength="5000"></textarea></label><p>Mỗi dòng theo mẫu: Mốc thời gian | Tên mục | Số trang. Ví dụ: 1956–1976 | Thành lập và những lần đổi tên | 3.</p></div>
 <label>Tiêu đề <input name="title" required maxlength="180"></label>
 <label>Mốc thời gian <input name="date" maxlength="100"></label>
 <label>Nội dung <textarea name="body" rows="7" maxlength="10000"></textarea></label>
@@ -638,7 +639,13 @@ const originals = pages.map(leaf => {
     return clone.textContent.trim();
   };
   const image = leaf.querySelector('figure img');
+  const chapters = [...leaf.querySelectorAll('.chapters a')].map(a => ({
+    date: a.querySelector('span').textContent,
+    title: [...a.childNodes].filter(node => node.nodeType === Node.TEXT_NODE).map(node => node.textContent).join('').trim(),
+    page: Number(a.dataset.go)
+  }));
   return {
+    chapters,
     title: leaf.querySelector('h1,h2').textContent,
     date: leaf.querySelector('.kicker').textContent,
     body: [...leaf.querySelectorAll('.text > p:not(.subtitle)')].map(toText).join('\n\n'),
@@ -702,6 +709,23 @@ function applyPage(index, data) {
     if (node === first || [...original.querySelectorAll('.text > p, figure')].some(
       base => base.isEqualNode(node))) node.remove();
   });
+  if (index === 1 && Array.isArray(data.chapters)) {
+    const list = body.querySelector('.chapters');
+    list.replaceChildren();
+    for (const entry of data.chapters) {
+      const item = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = '#trang-' + entry.page;
+      link.dataset.go = entry.page;
+      const date = document.createElement('span');
+      date.textContent = entry.date;
+      const number = document.createElement('b');
+      number.textContent = entry.page === pages.length ? 'Bìa 4' : String(entry.page).padStart(2, '0');
+      link.append(date, entry.title, number);
+      item.append(link);
+      list.append(item);
+    }
+  }
   const imageUrl = data.image === 'original' ? defaultImages[index] : data.image;
   if (imageUrl) {
     const figure = document.createElement('figure');
@@ -763,13 +787,14 @@ async function setupBook() {
       (index === pages.length - 1 ? 'Bìa 4 · ' : String(index + 1).padStart(2,'0') + ' · ') + (saved[index+1]?.title || page.title), String(index + 1)
     )));
     const editableKeys = ['title','date','body','caption','image','alt','theme','font','align'];
-    const draftKeys = [...editableKeys, 'sources'];
+    const draftKeys = [...editableKeys, 'sources', 'chapters'];
     const drafts = new Map();
     let editing = current;
     const pageLabel = id => id === pages.length ? 'Bìa 4' : 'trang ' + id;
 
     function load(id) {
       fields.page.value = String(id);
+      panel.querySelector('#chapter-editor').hidden = id !== 2;
       const pending = drafts.get(id);
       if (pending) {
         for (const key of draftKeys) fields[key].value = pending[key];
@@ -779,6 +804,9 @@ async function setupBook() {
       for (const key of editableKeys) {
         fields[key].value = data[key];
       }
+      fields.chapters.value = id === 2
+        ? (data.chapters ?? originals[id - 1].chapters).map(entry => [entry.date, entry.title, entry.page].join(' | ')).join('\n')
+        : '';
       fields.sources.value = data.sources.map(source => source.label + ' | ' + source.url).join('\n');
     }
     function draft() {
@@ -799,6 +827,19 @@ async function setupBook() {
         throw new Error('Ảnh cần dùng một liên kết HTTPS.');
       }
       if (!result.title) throw new Error('Hãy nhập tiêu đề.');
+      if (editing === 2) {
+        result.chapters = fields.chapters.value.split('\n').filter(line => line.trim()).map((line, index) => {
+          const parts = line.split('|').map(part => part.trim().normalize('NFC'));
+          const [date, title, number] = parts;
+          const page = Number(number);
+          if (parts.length !== 3 || !date || !title || !/^\d+$/.test(number) || page < 1 || page > pages.length ||
+              date.length > 70 || title.length > 180) {
+            throw new Error('Dòng mục lục ' + (index + 1) + ' cần mốc thời gian, tên mục và số trang từ 1 đến ' + pages.length + '.');
+          }
+          return {date, title, page};
+        });
+        if (result.chapters.length > 22) throw new Error('Mục lục hỗ trợ tối đa 22 dòng.');
+      }
       for (const match of (result.body + '\n' + result.caption).matchAll(/\[(\d+)\]/g)) {
         if (!result.sources[Number(match[1]) - 1]) throw new Error('Thiếu nguồn cho chú thích ' + match[0]);
       }
