@@ -334,6 +334,14 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .leaf .text li p{margin:.2em 0}
  .leaf h1,.leaf h2{white-space:pre-line}
 #title-break-help{margin:4px 0 9px;font-size:.83rem;color:#ded6c8}
+@media(max-width:780px){
+  html,body{overflow-x:clip;overscroll-behavior-x:none}
+  .controls,.controls button,.controls select,.toc-picker{touch-action:manipulation}
+  .controls,.controls button,.toc-picker{-webkit-user-select:none;user-select:none}
+  .controls{grid-template-columns:auto minmax(0,1fr) auto auto}
+  .controls .toc-picker select{font-size:16px}
+  #book-editor input,#book-editor textarea,#book-editor select{font-size:16px}
+}
 </style>
 </head>
 <body>
@@ -417,11 +425,11 @@ TP. Hồ Chí Minh</h2>
 </div>
 <p class="turn-hint" hidden>Bấm trang phải để lật tới, trang trái để lật lui</p>
 <nav class="controls" aria-label="Điều khiển sách" hidden>
-<button id="prev" aria-label="Trang trước">← <span>Trước</span></button>
+<button type="button" id="prev" aria-label="Trang trước">← <span>Trước</span></button>
 <label class="toc-picker"><span aria-hidden="true">Mục lục</span><select id="toc" aria-label="Mục lục"><option value="1">01 · Hành trình 70 năm</option><option value="2">02 · Mục lục</option><option value="3">03 · Trường Quốc gia Âm nhạc Sài Gòn</option><option value="4">04 · Âm nhạc và Kịch nghệ trên đường Nguyễn Du</option><option value="5">05 · Tên trường mới, những đơn vị mới</option><option value="6">06 · Tên gọi Nhạc viện TP. Hồ Chí Minh</option><option value="7">07 · Ba lần nhận Huân chương Lao động</option><option value="8">08 · Khoa Dây được tổ chức lại</option><option value="9">09 · Đào tạo năng khiếu và dấu mốc 2011</option><option value="10">10 · Hợp xướng Yale trong năm kỷ niệm 60 năm</option><option value="11">11 · Sáu thập niên nhìn lại</option><option value="12">12 · Mở đầu năm kỷ niệm</option><option value="13">13 · New Generation</option><option value="14">14 · Khai giảng trong năm 70 tuổi</option><option value="15">15 · Thanh âm còn mãi</option><option value="16">16 · Bảy thập niên đào tạo qua một hội thảo</option><option value="17">17 · Dâng hoa trước ngày lễ</option><option value="18">18 · Lễ kỷ niệm 70 năm</option><option value="19">19 · Beethoven trong buổi lễ</option><option value="20">20 · Từ sân khấu đến phim tài liệu</option><option value="21">21 · Bốn tên gọi, một dòng thời gian</option><option value="22">Bìa 4</option></select></label>
 <output id="counter" aria-live="polite"></output>
 
-<button id="next" aria-label="Trang sau"><span>Sau</span> →</button>
+<button type="button" id="next" aria-label="Trang sau"><span>Sau</span> →</button>
 </nav>
 </main>
 <script>
@@ -570,6 +578,11 @@ function turn(forward) {
   const button = forward ? next : prev;
   if (button.disabled) return;
   if (pageFlip) {
+    if (mobile.matches) {
+      // Portrait page folds can ignore flipPrev while starting at the hidden half of the book.
+      render(pageFlip.getCurrentPageIndex() + (forward ? 2 : 0));
+      return;
+    }
     if (pageFlip.getState() !== 'read' && pageFlip.getState() !== 'fold_corner') return;
     if (forward) pageFlip.flipNext('bottom');
     else pageFlip.flipPrev('bottom');
