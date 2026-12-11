@@ -324,6 +324,14 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #book-editor{scroll-margin-top:12px}
 .edit-leaf{align-self:flex-start;margin:0 0 12px;font-size:.8rem;padding:4px 10px;min-height:36px}
 @media print{.edit-leaf{display:none}}
+.rich-field>p{margin:12px 0 6px}
+.rich-toolbar{display:flex;flex-wrap:wrap;gap:5px;padding:7px;background:#273740;border:1px solid #829497;border-radius:6px 6px 0 0}
+#book-editor .rich-toolbar select,.rich-toolbar button{width:auto;min-height:36px;padding:4px 8px;font-size:.84rem}
+#rich-body{min-height:190px;padding:12px;background:#fcf5e7;color:#24323a;border:1px solid #829497;border-top:0;border-radius:0 0 6px 6px;overflow-wrap:anywhere}
+#rich-body p{margin:0 0 .65em}
+#rich-body blockquote,.leaf .text blockquote{margin:.6em 0;padding-left:1em;border-left:2px solid #aa8b61}
+.leaf .text h3,.leaf .text h4{margin:.5em 0;line-height:1.25}
+.leaf .text li p{margin:.2em 0}
 </style>
 </head>
 <body>
@@ -337,8 +345,28 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <div id="chapter-editor" hidden><label>Các dòng mục lục<textarea name="chapters" rows="7" maxlength="5000"></textarea></label><p>Mỗi dòng theo mẫu: Mốc thời gian | Tên mục | Số trang. Ví dụ: 1956–1976 | Thành lập và những lần đổi tên | 3.</p></div>
 <label>Tiêu đề <input name="title" required maxlength="180"></label>
 <label>Mốc thời gian <input name="date" maxlength="100"></label>
-<label>Nội dung <textarea name="body" rows="7" maxlength="10000"></textarea></label>
-<p>Ngắt đoạn bằng một dòng trống. Dùng [1], [2] để gắn chú thích theo thứ tự nguồn.</p>
+<div class="rich-field">
+  <p id="rich-label">Nội dung</p>
+  <div class="rich-toolbar" role="group" aria-label="Định dạng văn bản">
+    <select data-command="formatBlock" aria-label="Kiểu đoạn"><option value="">Kiểu đoạn</option><option value="p">Đoạn văn</option><option value="h3">Tiêu đề phụ</option><option value="h4">Tiêu đề nhỏ</option><option value="blockquote">Trích dẫn</option></select>
+    <select data-command="fontSize" aria-label="Cỡ chữ vùng chọn"><option value="">Cỡ chữ</option><option value="2">Nhỏ</option><option value="3">Chuẩn</option><option value="4">Lớn</option><option value="5">Rất lớn</option></select>
+    <button type="button" data-command="bold" aria-label="In đậm" title="In đậm"><strong>B</strong></button>
+    <button type="button" data-command="italic" aria-label="In nghiêng" title="In nghiêng"><em>I</em></button>
+    <button type="button" data-command="underline" aria-label="Gạch chân" title="Gạch chân"><u>U</u></button>
+    <button type="button" data-command="strikeThrough" aria-label="Gạch ngang" title="Gạch ngang"><s>S</s></button>
+    <select data-command="foreColor" aria-label="Màu chữ"><option value="">Màu chữ</option><option value="#a52838">Đỏ trầm</option><option value="#285780">Xanh lam</option><option value="#30704f">Xanh lá</option><option value="#805a32">Nâu</option></select>
+    <select data-command="justify" aria-label="Căn đoạn"><option value="">Căn đoạn</option><option value="Left">Trái</option><option value="Center">Giữa</option><option value="Right">Phải</option><option value="Full">Đều</option></select>
+    <button type="button" data-command="insertUnorderedList" title="Danh sách dấu đầu dòng">• Danh sách</button>
+    <button type="button" data-command="insertOrderedList" title="Danh sách đánh số">1. Đánh số</button>
+    <button type="button" data-command="createLink">Gắn link</button>
+    <button type="button" data-command="removeFormat">Xóa định dạng</button>
+    <button type="button" data-command="undo" aria-label="Hoàn tác" title="Hoàn tác">↶</button>
+    <button type="button" data-command="redo" aria-label="Làm lại" title="Làm lại">↷</button>
+  </div>
+  <div id="rich-body" contenteditable="true" role="textbox" aria-labelledby="rich-label" aria-multiline="true" spellcheck="true"></div>
+  <input type="hidden" name="body"><input type="hidden" name="richBody">
+</div>
+<p>Dùng Enter để xuống đoạn. Dùng [1], [2] để gắn chú thích theo thứ tự nguồn.</p>
 <label>Nguồn, mỗi dòng một mục <textarea name="sources" rows="5" placeholder="Tên nguồn | https://…"></textarea></label>
 <label>Ảnh <input name="image" maxlength="1500" placeholder="original hoặc URL HTTPS"></label>
 <p>Nhập original để dùng ảnh gốc của trang. Để trống để ẩn ảnh.</p>
@@ -554,7 +582,7 @@ document.querySelectorAll('[data-go]').forEach(element => element.addEventListen
   toc.focus({preventScroll:true});
 }));
 document.addEventListener('keydown', event => {
-  if (event.altKey || event.ctrlKey || event.metaKey || event.target.closest('select, input, textarea')) return;
+  if (event.altKey || event.ctrlKey || event.metaKey || event.target.closest('select, input, textarea, [contenteditable]')) return;
   if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
     event.preventDefault();
     turn(event.key === 'ArrowRight');
@@ -663,6 +691,128 @@ const originals = pages.map(leaf => {
 const defaultImages = pages.map(leaf => leaf.querySelector('figure img')?.getAttribute('src') || '');
 const baseLeaves = pages.map(leaf => leaf.cloneNode(true));
 
+const richTags = new Set(['p', 'div', 'br', 'h3', 'h4', 'strong', 'b', 'em', 'i', 'u', 's', 'strike', 'ul', 'ol', 'li', 'blockquote', 'span', 'font', 'a']);
+const richColors = new Set(['#a52838', '#285780', '#30704f', '#805a32']);
+
+function richFragment(html, addText = (target, value) => target.append(value)) {
+  const template = document.createElement('template');
+  template.innerHTML = html;
+  const fragment = document.createDocumentFragment();
+
+  function copy(node, parent) {
+    if (node.nodeType === Node.TEXT_NODE) {
+      addText(parent, node.textContent);
+      return;
+    }
+    if (node.nodeType !== Node.ELEMENT_NODE) return;
+    const tag = node.localName;
+    if (['script','style','iframe','object','svg','math','template'].includes(tag)) return;
+    const element = richTags.has(tag) ? document.createElement(tag === 'font' ? 'span' : tag) : null;
+    if (element) {
+      const align = node.style.textAlign || node.getAttribute('align');
+      if (['left','center','right','justify'].includes(align)) element.style.textAlign = align;
+      const size = node.getAttribute('size');
+      if (tag === 'font' && ['2','3','4','5'].includes(size)) {
+        element.style.fontSize = {2:'.88em',3:'1em',4:'1.2em',5:'1.4em'}[size];
+      } else if (tag === 'span' && ['0.88em','1em','1.2em','1.4em'].includes(node.style.fontSize)) {
+        element.style.fontSize = node.style.fontSize;
+      }
+      const color = node.getAttribute('color') || node.style.color;
+      const rgb = color.match(/^rgb\((\d+),\s*(\d+),\s*(\d+)\)$/);
+      const hex = rgb ? '#' + rgb.slice(1).map(x => Number(x).toString(16).padStart(2,'0')).join('') : color.toLowerCase();
+      if (richColors.has(hex)) element.style.color = hex;
+      if (tag === 'a') {
+        try {
+          const href = new URL(node.getAttribute('href') || '');
+          if (href.protocol === 'https:' && !href.username && !href.password) {
+            element.href = href.href;
+            element.target = '_blank';
+            element.rel = 'noopener noreferrer';
+          }
+        } catch {}
+      }
+      parent.append(element);
+    }
+    // A note inside an existing link remains plain text to avoid nested links.
+    if (tag === 'a' && element) {
+      element.textContent = node.textContent;
+    } else {
+      for (const child of node.childNodes) copy(child, element || parent);
+    }
+  }
+
+  for (const node of template.content.childNodes) copy(node, fragment);
+  return fragment;
+}
+
+function installRichEditor(form, fields) {
+  const editor = form.querySelector('#rich-body');
+  const toolbar = form.querySelector('.rich-toolbar');
+  let range;
+  editor.addEventListener('paste', event => {
+    event.preventDefault();
+    document.execCommand('insertText', false, event.clipboardData?.getData('text/plain') ?? '');
+  });
+  editor.addEventListener('drop', event => event.preventDefault());
+  document.addEventListener('selectionchange', () => {
+    const selection = window.getSelection();
+    if (selection?.rangeCount && editor.contains(selection.getRangeAt(0).commonAncestorContainer)) {
+      range = selection.getRangeAt(0).cloneRange();
+    }
+  });
+  toolbar.addEventListener('mousedown', event => {
+    if (event.target.closest('button')) event.preventDefault();
+  });
+  function command(name, value = null) {
+    if (name === 'createLink') {
+      if (!range || range.collapsed) return;
+      value = window.prompt('Địa chỉ liên kết HTTPS');
+      if (!value) return;
+      try { if (new URL(value).protocol !== 'https:') return; } catch { return; }
+    }
+    editor.focus();
+    if (range && editor.contains(range.commonAncestorContainer)) {
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+    }
+    document.execCommand(name, false, value);
+  }
+  toolbar.addEventListener('click', event => {
+    const button = event.target.closest('button[data-command]');
+    if (button) command(button.dataset.command);
+  });
+  toolbar.addEventListener('change', event => {
+    const select = event.target.closest('select[data-command]');
+    if (select?.value) {
+      if (select.dataset.command === 'justify') command('justify' + select.value);
+      else command(select.dataset.command, select.value);
+      select.selectedIndex = 0;
+    }
+  });
+  return {
+    load() {
+      range = undefined;
+      if (fields.richBody.value) {
+        editor.replaceChildren(richFragment(fields.richBody.value));
+      } else {
+        const paras = fields.body.value.split(/\n\s*\n/).map(text => {
+          const p = document.createElement('p');
+          p.textContent = text;
+          return p;
+        });
+        editor.replaceChildren(...paras);
+      }
+    },
+    capture() {
+      const clean = document.createElement('div');
+      clean.append(richFragment(editor.innerHTML));
+      fields.richBody.value = clean.innerHTML;
+      fields.body.value = editor.innerText.trim();
+    }
+  };
+}
+
 function applyPage(index, data) {
   const leaf = pages[index];
   const original = baseLeaves[index];
@@ -696,19 +846,17 @@ function applyPage(index, data) {
     }
   }
 
-  const newBody = document.createDocumentFragment();
-  for (const paragraph of data.body.split(/\n\s*\n/).filter(p => p.trim())) {
+  const newBody = data.richBody ? richFragment(data.richBody, addText) : document.createDocumentFragment();
+  for (const paragraph of (data.richBody ? '' : data.body).split(/\n\s*\n/).filter(p => p.trim())) {
     const p = document.createElement('p');
     addText(p, paragraph.trim());
     newBody.append(p);
   }
+  const originalText = [...body.querySelectorAll('p:not(.subtitle),figure')];
   const first = body.querySelector('p:not(.subtitle), ul, figure, button');
   if (first) first.before(newBody);
   else body.append(newBody);
-  body.querySelectorAll('p:not(.subtitle),figure').forEach(node => {
-    if (node === first || [...original.querySelectorAll('.text > p, figure')].some(
-      base => base.isEqualNode(node))) node.remove();
-  });
+  for (const node of originalText) node.remove();
   if (index === 1 && Array.isArray(data.chapters)) {
     const list = body.querySelector('.chapters');
     list.replaceChildren();
@@ -783,11 +931,12 @@ async function setupBook() {
     let version = result.version;
     const form = panel.querySelector('form');
     const fields = form.elements;
+    const rich = installRichEditor(form, fields);
     fields.page.replaceChildren(...originals.map((page, index) => new Option(
       (index === pages.length - 1 ? 'Bìa 4 · ' : String(index + 1).padStart(2,'0') + ' · ') + (saved[index+1]?.title || page.title), String(index + 1)
     )));
     const editableKeys = ['title','date','body','caption','image','alt','theme','font','align'];
-    const draftKeys = [...editableKeys, 'sources', 'chapters'];
+    const draftKeys = [...editableKeys, 'sources', 'chapters', 'richBody'];
     const drafts = new Map();
     let editing = current;
     const pageLabel = id => id === pages.length ? 'Bìa 4' : 'trang ' + id;
@@ -798,9 +947,11 @@ async function setupBook() {
       const pending = drafts.get(id);
       if (pending) {
         for (const key of draftKeys) fields[key].value = pending[key];
+        rich.load();
         return;
       }
       const data = saved[id] || originals[id - 1];
+      fields.richBody.value = data.richBody ?? '';
       for (const key of editableKeys) {
         fields[key].value = data[key];
       }
@@ -808,12 +959,16 @@ async function setupBook() {
         ? (data.chapters ?? originals[id - 1].chapters).map(entry => [entry.date, entry.title, entry.page].join(' | ')).join('\n')
         : '';
       fields.sources.value = data.sources.map(source => source.label + ' | ' + source.url).join('\n');
+      rich.load();
     }
     function draft() {
+      rich.capture();
       const result = {};
       for (const key of editableKeys) {
         result[key] = fields[key].value.trim().normalize('NFC');
       }
+      if (result.body.length > 10000 || fields.richBody.value.length > 40000) throw new Error('Nội dung vượt giới hạn của một trang.');
+      result.richBody = fields.richBody.value;
       result.sources = fields.sources.value.split('\n').filter(line=>line.trim()).map(line=>{
         const divider = line.lastIndexOf('|');
         const label = line.slice(0,divider).trim();
@@ -847,6 +1002,7 @@ async function setupBook() {
     }
     syncEditorPage = id => {
       if (id === editing) return;
+      rich.capture();
       drafts.set(editing, Object.fromEntries(draftKeys.map(key => [key, fields[key].value])));
       editing = id;
       load(id);
@@ -893,6 +1049,7 @@ async function setupBook() {
         version = result.version;
         applyPage(id - 1,data);
         fields.page.options[id - 1].textContent = (id === pages.length ? 'Bìa 4' : id) + ' · ' + data.title;
+        if (editing === id) rich.capture();
         const latestDraft = editing === id
           ? Object.fromEntries(draftKeys.map(key => [key, fields[key].value]))
           : drafts.get(id);
