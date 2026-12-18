@@ -1,5 +1,6 @@
 'use client'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { createClient } from '@/app/lib/supabase/client'
 import { img } from '@/lib/img'
 import MasterclassCard from '@/components/MasterclassCard'
 
@@ -104,6 +105,25 @@ type Props = {
 }
 
 export default function HomeClient({ settings, masterclasses, auto, latestPosts, video, lang = 'vi' }: Props) {
+  const [profileVisible, setProfileVisible] = useState(false)
+  useEffect(() => {
+    let current = true
+    const checkProfile = async () => {
+      const supabase = createClient()
+      const { data: published } = await supabase.from('posts').select('id')
+        .contains('tags', ['artist profile']).eq('status', 'published').limit(1)
+      if (published?.length) {
+        if (current) setProfileVisible(true)
+        return
+      }
+      const { data: { user } } = await supabase.auth.getUser()
+      if (!user) return
+      const { data: profile } = await supabase.from('profiles').select('role').eq('id', user.id).maybeSingle()
+      if (current && (profile?.role === 'anna' || profile?.role === 'admin')) setProfileVisible(true)
+    }
+    checkProfile().catch(() => {})
+    return () => { current = false }
+  }, [])
   const en = lang === 'en'
   const T = TEXT[lang]
   const videoId = ytId(video?.youtube_url)
@@ -184,6 +204,11 @@ export default function HomeClient({ settings, masterclasses, auto, latestPosts,
             style={{fontFamily:"'Playfair Display',serif"}}>
             Anna <em className="text-yellow-400 whitespace-nowrap">{en ? 'Duyen An' : 'Duyên An'}</em>
           </h1>
+          {profileVisible && (
+            <a href="/profile" className="inline-flex items-center gap-2 px-5 py-2.5 mb-5 rounded-full border border-yellow-300/70 bg-yellow-400 text-gray-900 font-semibold text-sm shadow-lg shadow-black/20 hover:bg-yellow-300 transition-colors">
+              {en ? 'Artist Profile' : 'Hồ sơ nghệ sĩ · Artist Profile'} <span aria-hidden="true">↗</span>
+            </a>
+          )}
           <div className="text-white/70 text-sm leading-loose mb-6 lg:mb-8">
             <p>📅 {T.born} <strong className="text-white">{en ? '4 March 2014' : '04.03.2014'}</strong> · {auto.age} {T.ageUnit}</p>
             <p>🏫 {T.grade} {auto.lop} · <strong className="text-white">{T.school}</strong></p>
