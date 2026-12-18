@@ -66,8 +66,8 @@ export default async function ArtistProfile() {
     </main>
     <style>{`
       .artist-profile .profile-copy {max-width:850px;margin:auto;padding:3rem 2rem;color:#382a2d;line-height:1.75}
-      .artist-profile .profile-copy h2 {font-family:Georgia,serif;font-size:1.9rem;line-height:1.25;color:#79545b;margin-top:2rem;margin-bottom:1rem;font-weight:400}
-      .artist-profile .profile-copy h3 {font-family:Georgia,serif;font-size:1.3rem;color:#9f6470;margin-top:1.5rem;margin-bottom:.5rem}
+      .artist-profile .profile-copy h2 {font-family:inherit!important;font-kerning:normal;letter-spacing:normal;font-size:1.9rem;line-height:1.25;color:#79545b;margin-top:2rem;margin-bottom:1rem;font-weight:600}
+      .artist-profile .profile-copy h3 {font-family:inherit!important;font-kerning:normal;letter-spacing:normal;font-size:1.3rem;color:#9f6470;margin-top:1.5rem;margin-bottom:.5rem}
       .artist-profile .profile-copy p {margin:.8rem 0}
       .artist-profile .profile-copy li {margin:.4rem 0}
       .artist-profile .profile-copy hr {border:0;border-top:1px solid #e6d7ce;margin:2rem 0}
